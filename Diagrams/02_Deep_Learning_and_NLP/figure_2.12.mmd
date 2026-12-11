@@ -1,0 +1,16 @@
+%% Figure 2.12 — The three transformer families, their attention patterns, pretraining objectives and typical jobs in a GenAI system.
+%% Source: 02_Deep_Learning_and_NLP.md (line 1932)
+flowchart TB
+    subgraph ENC["Encoder-only: BERT, RoBERTa, DeBERTa, MiniLM"]
+        direction LR
+        E1["Bidirectional self-attention:<br/>every token sees every token"] --> E2["Pretraining: predict<br/>masked tokens"] --> E3["Output: a contextual vector per token<br/>→ embeddings, classification,<br/>reranking, entity extraction"]
+    end
+    subgraph DEC["Decoder-only: GPT, Llama, Qwen, Mistral"]
+        direction LR
+        D1["Causal self-attention:<br/>each token sees only the past"] --> D2["Pretraining: predict<br/>the next token"] --> D3["Output: a next-token distribution<br/>→ generation, chat, agents,<br/>reasoning"]
+    end
+    subgraph ED["Encoder–decoder: T5, BART, Whisper"]
+        direction LR
+        X1["Encoder reads the input<br/>bidirectionally"] --> X2["Decoder generates causally,<br/>cross-attending to the encoder"] --> X3["Output: a new sequence<br/>→ translation, summarization,<br/>speech-to-text"]
+    end
+    ENC ~~~ DEC ~~~ ED

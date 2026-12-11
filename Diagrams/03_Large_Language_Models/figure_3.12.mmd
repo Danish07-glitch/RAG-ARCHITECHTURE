@@ -1,0 +1,14 @@
+%% Figure 3.12 — Inside a modern serving engine. The scheduler decides at every step which sequences run; the KV cache manager decides where their keys and values live.
+%% Source: 03_Large_Language_Models.md (line 2669)
+flowchart TB
+    subgraph R1["Request path"]
+        direction LR
+        C["Clients<br/>OpenAI-compatible HTTP"] --> API["API server<br/>auth, tokenization,<br/>SSE streaming"]
+        API --> SCH["Scheduler<br/>continuous batching,<br/>chunked prefill"]
+    end
+    subgraph R2["Execution and response"]
+        direction LR
+        KVM["KV cache manager<br/>paged blocks,<br/>prefix cache"] --> W["GPU workers<br/>fused kernels,<br/>tensor-parallel shards"]
+        W --> DET["Detokenizer<br/>incremental text, streamed<br/>back through the API server"]
+    end
+    R1 --> R2

@@ -1,0 +1,16 @@
+%% Figure P4.1 — The path is fixed in code. Three agents work inside single steps, two steps wait for a person, and the two steps that change the outside world are idempotent.
+%% Source: Projects/P4_Multi_Agent_Workflow_Automation.md (line 101)
+flowchart TB
+    R["Request text<br/>+ requester"] --> I["read_request<br/>intake agent"]
+    I -->|"complete"| V["choose_vendor<br/>vendor agent,<br/>read-only tools"]
+    I -.->|"details<br/>missing"| C["clarify<br/>waits for the requester"]
+    C -.->|"answer"| I
+    V --> K["check<br/>policy in code"]
+    K -->|"within limits"| O["order<br/>idempotent write"]
+    K -->|"needs approval"| B["brief<br/>brief writer"]
+    B --> A["approve<br/>waits for the approver"]
+    A -->|"approve"| O
+    A -->|"reject or<br/>expire"| N["notify<br/>idempotent email"]
+    K -->|"reject"| N
+    I -->|"still missing<br/>after two rounds"| N
+    O --> N

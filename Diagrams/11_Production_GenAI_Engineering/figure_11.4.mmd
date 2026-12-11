@@ -1,0 +1,13 @@
+%% Figure 11.4 — One event loop interleaves waiting requests; a blocking call would serialize them.
+%% Source: 11_Production_GenAI_Engineering.md (line 1052)
+sequenceDiagram
+    participant L as Event loop
+    participant A as Request A
+    participant B as Request B
+    participant P as Provider
+    A->>P: await model call (A)
+    Note over L: A waits, the loop runs B
+    B->>P: await model call (B)
+    P-->>A: tokens for A
+    P-->>B: tokens for B
+    Note over L,P: With a blocking call inside async def,<br/>B would not start until A had finished

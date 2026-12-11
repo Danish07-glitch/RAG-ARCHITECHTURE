@@ -1,0 +1,11 @@
+%% Figure 6.16 — Three decision points. Each is a model or a score, and each adds a way to fail as well as a way to recover.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 5054)
+flowchart LR
+    Q["Question"] --> A("Adaptive:<br/>retrieve at all?")
+    A -->|yes| R["Retrieve"]
+    A -->|no| G["Generate"]
+    R --> C("Corrective:<br/>evidence relevant?")
+    C -->|yes| G
+    C -->|"no: rewrite,<br/>widen or decline"| R
+    G --> S("Self-check:<br/>answer supported?")
+    S -->|"no: retrieve again"| R

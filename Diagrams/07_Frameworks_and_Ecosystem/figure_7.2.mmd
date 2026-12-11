@@ -1,0 +1,22 @@
+%% Figure 7.2 — A provider-agnostic layer: application code depends on one interface; adapters own the wire formats; policies wrap any model.
+%% Source: 07_Frameworks_and_Ecosystem.md (line 1063)
+flowchart TB
+    subgraph APP["Application code"]
+        direction LR
+        A["agent(model, system,<br/>question, tools)"] ~~~ T["Tool registry<br/>(Pydantic args + function)"]
+    end
+    subgraph POL["Policies (any ChatModel)"]
+        direction LR
+        F["Fallback"] ~~~ R["Router, budget,<br/>logging (yours)"]
+    end
+    subgraph ADP["Adapters, one per format"]
+        direction LR
+        O["OpenAIChat<br/>Chat Completions"] ~~~ N["AnthropicChat<br/>Messages"]
+    end
+    subgraph SRV["Model servers"]
+        direction LR
+        S1["OpenAI, Azure,<br/>vLLM, Ollama, local"] ~~~ S2["Anthropic API,<br/>Bedrock, Vertex"]
+    end
+    APP --> POL
+    POL --> ADP
+    ADP --> SRV

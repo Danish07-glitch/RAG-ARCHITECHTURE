@@ -1,0 +1,22 @@
+%% Figure 6.5 — Blue-green re-indexing. The application queries an alias; the alias and the query encoder move to the new collection together, and only after it passes the gate.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 2110)
+flowchart TB
+    subgraph s1["1 · Blue is live"]
+        direction LR
+        Q1["Queries<br/>(encoder v1)"] --> A1["alias: docs"] --> B1[("docs_v1")]
+    end
+    subgraph s2["2 · Build green"]
+        direction LR
+        CH["Stored chunks, plus<br/>changes (dual write)"] --> EM["Embed with v2"] --> G1[("docs_v2")]
+    end
+    subgraph s3["3 · Gate"]
+        direction LR
+        EV["Offline evaluation set"] --> CMP["Green at least as good?<br/>quality, latency, size"]
+        SH["Shadow copies<br/>of live queries"] --> CMP
+    end
+    subgraph s4["4 · Switch"]
+        direction LR
+        Q2["Queries<br/>(encoder v2)"] --> A2["alias: docs"] --> G2[("docs_v2")]
+        G2 ~~~ OLD[("docs_v1, kept<br/>for rollback")]
+    end
+    s1 --> s2 --> s3 --> s4

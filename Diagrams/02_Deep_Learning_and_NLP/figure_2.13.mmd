@@ -1,0 +1,11 @@
+%% Figure 2.13 — Static versus contextual embeddings. The same token ID produces different vectors in different sentences once attention has mixed in its context.
+%% Source: 02_Deep_Learning_and_NLP.md (line 2079)
+flowchart LR
+    subgraph S["Static (Word2Vec)"]
+        W["'bank'"] --> V1["one vector,<br/>every context"]
+    end
+    subgraph C["Contextual (transformer)"]
+        A1["'...deposited my salary at the bank...'"] --> L1["N layers of<br/>attention"] --> O1["bank vector A<br/>(finance)"]
+        A2["'...picnic on the grassy bank of the river...'"] --> L2["N layers of<br/>attention"] --> O2["bank vector B<br/>(river)"]
+    end
+    S ~~~ C

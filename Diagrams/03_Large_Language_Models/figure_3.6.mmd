@@ -1,0 +1,8 @@
+%% Figure 3.6 — Starting points for decoding settings with open-weight models. These are common defaults, not laws: begin with the model card's recommendations and tune against your own evaluation set.
+%% Source: 03_Large_Language_Models.md (line 1381)
+flowchart LR
+    Q{"Is there one<br/>correct output?"} -- "yes" --> G["Greedy, or T ≤ 0.2<br/>+ structured output<br/>or label scoring"]
+    Q -- "no" --> C{"How much variety<br/>do you need?"}
+    C -- "some: chat,<br/>summaries" --> M["T 0.6–0.8<br/>top-p 0.9–0.95"]
+    C -- "a lot: brainstorming,<br/>fiction" --> H["T 0.9–1.2<br/>+ min-p 0.05–0.1"]
+    C -- "several answers to<br/>compare or vote" --> S["T 0.7–1.0, n samples<br/>(self-consistency, §3.8)"]

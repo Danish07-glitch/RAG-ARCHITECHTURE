@@ -1,0 +1,8 @@
+%% Figure P2.2 — Production deployment. The API is stateless; Qdrant holds every tenant's points in one collection, and the per-tenant limits at the proxy stop one tenant's traffic from slowing the others.
+%% Source: Projects/P2_Enterprise_Knowledge_Assistant.md (line 930)
+flowchart TB
+    U["Tenants' users and connectors"] --> P["Reverse proxy:<br/>TLS, per-tenant rate limits"]
+    P --> A["kb API replicas<br/>(embedder + reranker on CPU)"]
+    A --> Q[("Qdrant cluster:<br/>shards replicated across nodes")]
+    A --> M["Model server or<br/>hosted model API"]
+    A -.-> O["Logs and metrics,<br/>labeled by tenant"]

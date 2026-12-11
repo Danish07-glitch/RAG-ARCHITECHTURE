@@ -1,0 +1,14 @@
+%% Figure 2.6 — Additive attention in a seq2seq translator. The weights shown are illustrative: when emitting "sleeps", the decoder attends mostly to "dort".
+%% Source: 02_Deep_Learning_and_NLP.md (line 1081)
+flowchart TB
+    subgraph ENC["Encoder states"]
+        direction LR
+        h1["h₁<br/>'Le'"] ~~~ h2["h₂<br/>'chat'"] ~~~ h3["h₃<br/>'dort'"]
+    end
+    S["Decoder state s_t<br/>(about to emit 'sleeps')"] --> SC["Score every h_s against s_t<br/>e_t,s = vᵀ tanh(W_enc h_s + W_dec s_t)"]
+    ENC --> SC
+    SC --> SM["Softmax over source positions<br/>α = [0.1, 0.2, 0.7]"]
+    SM --> CV["Context c_t = Σ α_s h_s"]
+    ENC --> CV
+    CV --> OUT["Decoder predicts next token<br/>from s_t and c_t"]
+    S --> OUT

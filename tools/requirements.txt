@@ -1,0 +1,8 @@
+# Tooling for compiling and checking the course (not the course labs themselves).
+markdown-it-py>=4.0
+mdit-py-plugins>=0.5
+linkify-it-py>=2.0
+pygments>=2.19
+playwright>=1.50     # drives an installed Microsoft Edge / Google Chrome; no browser download needed
+pypdf>=5.0
+requests>=2.32       # link checker

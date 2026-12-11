@@ -1,0 +1,9 @@
+%% Figure 6.18 — A first cut at the choice between RAG and long context. Measure both on your questions before committing; the figure only orders the questions to ask.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 5497)
+flowchart TB
+    F("Does the corpus fit in the window,<br/>with room for the conversation?") -->|no| RAG["RAG"]
+    F -->|yes| P("Same permissions for all users,<br/>and changes at most daily?")
+    P -->|no| RAG
+    P -->|yes| T("Steady traffic, so that a<br/>cached prefix is reused?")
+    T -->|yes| LC["Long context with prompt caching;<br/>compare accuracy with RAG"]
+    T -->|no| R2["RAG, with long context<br/>as a fallback"]

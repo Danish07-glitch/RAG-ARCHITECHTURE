@@ -1,0 +1,12 @@
+%% Figure 6.1 — Closed-book generation versus retrieval-augmented generation.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 266)
+flowchart TB
+    subgraph closed["Closed book"]
+        direction LR
+        Q1["Question"] --> M1["LLM<br/>(parametric memory only)"] --> A1["Answer<br/>no source, may be invented"]
+    end
+    subgraph rag["Retrieval-augmented"]
+        direction LR
+        Q2["Question"] --> R["Retriever<br/>search the corpus"] --> P["Prompt<br/>question + top-k passages"] --> M2["LLM<br/>answer from the passages"] --> A2["Answer<br/>with citations"]
+    end
+    closed ~~~ rag

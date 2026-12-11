@@ -1,0 +1,7 @@
+%% Figure 9.16 — The lethal trifecta. Any agent context that combines all three can be made to leak data; the defenses remove or constrain one leg in code.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 3968)
+flowchart LR
+    P["Private data<br/>(orders, emails, files)"] --> A["Agent context"]
+    U["Untrusted content<br/>(tickets, web pages, documents)"] --> A
+    A --> X["External communication<br/>(email, HTTP, links)"]
+    X -. "remove or constrain one leg:<br/>recipient from the session,<br/>egress allowlist, approval" .-> A

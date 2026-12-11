@@ -1,0 +1,13 @@
+%% Figure 8.6 — The fine-tuning lifecycle. The release bar is set before training; the evaluation suite decides whether a candidate ships; production data feeds the next training set.
+%% Source: 08_Fine_Tuning_and_Customization.md (line 2971)
+flowchart TB
+    T["1. Task, metric<br/>and release bar"] --> B["2. Baselines: prompting<br/>and a classical model"]
+    B --> D["3. Data: collect, clean,<br/>deduplicate, split"]
+    D --> P["4. Pilot: check the loss mask,<br/>overfit a tiny set"]
+    P --> C["5. Learning curve<br/>and a few settings"]
+    C --> E("6. Evaluation suite:<br/>target, robustness,<br/>regressions, safety")
+    E -- "below the bar" --> D
+    E -- "passes" --> K["7. Package: adapter,<br/>manifest, model card"]
+    K --> S["8. Serve: shadow traffic,<br/>then a canary"]
+    S --> M["9. Monitor and label<br/>production samples"]
+    M -- "drift or new labels" --> D

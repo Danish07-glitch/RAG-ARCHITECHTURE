@@ -1,0 +1,14 @@
+%% Figure 10.12 — A video pipeline. Everything is indexed with timestamps, so an answer can point to the moment it came from.
+%% Source: 10_Multimodal_Generative_AI.md (line 2768)
+flowchart LR
+    VID["Video file"] --> DEC["Decode<br/>(ffmpeg, PyAV)"]
+    DEC --> FR["Frames"]
+    DEC --> AU["Audio track"]
+    FR --> SC["Scene detection<br/>and sampling"]
+    SC --> KF["Keyframes<br/>with timestamps"]
+    KF --> EMB["Frame embeddings<br/>(CLIP) → index"]
+    KF --> CAP["Captions or OCR<br/>per keyframe"]
+    AU --> ASR["Transcript<br/>with timestamps"]
+    EMB --> Q["Search and QA<br/>retrieve moments,<br/>send a few frames<br/>+ transcript to a VLM"]
+    CAP --> Q
+    ASR --> Q

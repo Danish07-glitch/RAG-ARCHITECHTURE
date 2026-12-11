@@ -1,0 +1,14 @@
+%% Figure P8.1 — Figure 13.1 as built. Each box is a module of this project or a component reused from P2, P7 or Chapter 11; solid arrows carry a request, dotted arrows carry observations out and releases in.
+%% Source: Projects/P8_Enterprise_AI_Assistant.md (line 115)
+flowchart LR
+    U["Staff member<br/>(browser or API)"] --> A["service.py<br/>sign-in: svc.auth"]
+    A --> O["Fixed workflow:<br/>answer, draft or act"]
+    O --> R["P2 retriever<br/>tenant + group filter<br/>inside the query"]
+    R --> S[("Qdrant")]
+    O --> C["Citation gate<br/>answering.py"]
+    C --> G["P7 gateway<br/>fallback, budgets"]
+    G --> H["Hosted API or<br/>local model"]
+    O --> Q["Approval queue<br/>actions.py, store.py"]
+    Q --> D["Request desk<br/>(HR or IT system)"]
+    A -.-> OB["Traces, usage,<br/>feedback"]
+    CI["CI: tests, evaluation,<br/>gate, image"] -.-> A

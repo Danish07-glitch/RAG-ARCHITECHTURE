@@ -1,0 +1,41 @@
+%% Figure 11.7 — The schema: conversations and messages, an append-only usage ledger joined by request ID, and chunks with their vectors.
+%% Source: 11_Production_GenAI_Engineering.md (line 2743)
+erDiagram
+    CONVERSATIONS ||--o{ MESSAGES : contains
+    MESSAGES }o--|| USAGE_EVENTS : "request_id"
+    DOCUMENTS ||--o{ CHUNKS : "split into"
+    CONVERSATIONS {
+        string id PK
+        string tenant_id
+        string user_id
+        timestamptz created_at
+        timestamptz delete_after
+    }
+    MESSAGES {
+        int id PK
+        string conversation_id FK
+        string tenant_id
+        string role
+        text content
+        string model
+        string prompt_version
+        string request_id
+    }
+    USAGE_EVENTS {
+        int id PK
+        string request_id UK
+        string tenant_id
+        string model
+        int input_tokens
+        int output_tokens
+        numeric cost_usd
+        string status
+    }
+    CHUNKS {
+        int id PK
+        string tenant_id
+        string document_id
+        array groups
+        vector embedding
+        string embedding_model
+    }

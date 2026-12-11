@@ -1,0 +1,12 @@
+%% Figure P7.1 — A request passes four checks before any provider is called, and the ledger is settled with the real cost of whichever target served it.
+%% Source: Projects/P7_AI_API_Gateway.md (line 96)
+flowchart TB
+    C["Client with the OpenAI SDK:<br/>base URL + gateway key"] --> A["Authenticate:<br/>key hash → policy"]
+    A --> L["Rate limit<br/>per key"]
+    L --> B["Reserve the worst-case<br/>cost in the ledger"]
+    B --> R["ResilientLLM for the alias:<br/>retries, breakers, fallback"]
+    R --> P1["Primary target"]
+    R -.->|"if the primary fails"| P2["Backup target"]
+    P1 --> S["Settle the real cost;<br/>log the call"]
+    P2 --> S
+    S --> O["OpenAI-format response<br/>+ x-gateway-target"]

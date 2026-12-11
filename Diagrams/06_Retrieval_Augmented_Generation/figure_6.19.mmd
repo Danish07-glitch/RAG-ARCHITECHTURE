@@ -1,0 +1,8 @@
+%% Figure 6.19 — The spans of a RAG trace. Each span records its inputs, outputs, latency and tokens.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 5686)
+flowchart LR
+    R["Request<br/>question, user,<br/>versions"] --> W["Rewrite<br/>queries,<br/>filters"]
+    W --> S["Search<br/>ids, ranks,<br/>scores"]
+    S --> K["Rerank and<br/>assemble<br/>context ids"]
+    K --> G["Generate<br/>prompt,<br/>answer"]
+    G --> V["Check<br/>citations,<br/>gates"]

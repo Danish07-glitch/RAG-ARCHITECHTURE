@@ -1,0 +1,12 @@
+%% Figure SD9.1 — Offline runs and sampled production traces flow through the same scorers into one results store; gates compare runs, and disagreements and failures become labeled items.
+%% Source: Interview_Preparation/System_Design/SD09_LLM_Evaluation_Platform.md (line 60)
+flowchart TD
+    CI["CI job or user"] --> RUN["Runners: run the system<br/>under test via the gateway"]
+    DS[("Datasets: versioned, sliced,<br/>development / held-out")] --> RUN
+    RUN --> SC["Scorers: code checks,<br/>model judges, people"]
+    PROD["Production traces<br/>(sampled)"] --> SC
+    SC --> RS[("Results store<br/>item × run × version")]
+    RS --> CMP["Comparison:<br/>paired statistics, slices"]
+    CMP --> GT["Release gate:<br/>pass or block, with reasons"]
+    SC --> LQ["Labeling queue"]
+    LQ --> DS

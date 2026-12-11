@@ -1,0 +1,17 @@
+%% Figure 3.3 — One SmolLM2 (Llama-architecture) decoder layer with its real dimensions. The model stacks 30 of these.
+%% Source: 03_Large_Language_Models.md (line 545)
+flowchart TB
+    X["Residual stream x<br/>(B, T, 576)"] --> N1["RMSNorm"]
+    N1 --> QKV["q_proj → 9 heads × 64<br/>k_proj, v_proj → 3 heads × 64"]
+    QKV --> R["RoPE rotation<br/>on Q and K"]
+    R --> SDPA["Causal attention<br/>3 query heads per K/V head"]
+    SDPA --> O["o_proj<br/>576 → 576"]
+    O --> A1(("+"))
+    X --> A1
+    A1 --> N2["RMSNorm"]
+    N2 --> G["gate_proj and up_proj<br/>576 → 1536 each"]
+    G --> S["SiLU(gate) ⊙ up"]
+    S --> D["down_proj<br/>1536 → 576"]
+    D --> A2(("+"))
+    A1 --> A2
+    A2 --> Y["Residual stream x′"]

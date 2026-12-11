@@ -1,0 +1,6 @@
+%% Figure 6.8 — The retrieval funnel: each stage costs more per passage and sees fewer passages.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 3027)
+flowchart LR
+    A[("Corpus<br/>1,204 paragraphs")] -->|"BM25 + dense,<br/>fused"| B["20 candidates"]
+    B -->|"cross-encoder"| C["3 passages"]
+    C -->|"sentence selection<br/>(optional)"| D["Prompt context"]

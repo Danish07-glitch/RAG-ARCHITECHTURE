@@ -1,0 +1,12 @@
+%% Figure SD6.1 — Stateless gateway replicas authenticate each call, check limits and budgets in shared stores, route the alias to a chain of targets, and record the real cost of whichever target served it.
+%% Source: Interview_Preparation/System_Design/SD06_AI_API_Gateway.md (line 53)
+flowchart LR
+    T["Team services<br/>(their own SDKs)"] --> LB["Load balancer"]
+    LB --> GW["Gateway replicas<br/>(stateless, async)"]
+    GW --> RL[("Redis:<br/>rate limits")]
+    GW --> BG[("Postgres:<br/>budgets, ledger")]
+    GW --> CF[("Config: keys (hashed),<br/>aliases, prices")]
+    GW --> P1["Provider A"]
+    GW --> P2["Provider B"]
+    GW --> SH["Self-hosted<br/>model cluster"]
+    GW -.-> OB[("Metrics, traces,<br/>spend reports")]

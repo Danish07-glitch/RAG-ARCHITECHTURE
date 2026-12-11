@@ -1,0 +1,10 @@
+%% Figure 8.5 — A LoRA layer. The input goes through the frozen matrix and, in parallel, down to rank $r$ and back up; the two results are added.
+%% Source: 08_Fine_Tuning_and_Customization.md (line 902)
+flowchart LR
+    X["x<br/>(d_in)"] --> W["W<br/>frozen<br/>d_out × d_in"]
+    X --> A["A<br/>trainable<br/>r × d_in"]
+    A --> B["B<br/>trainable, starts at 0<br/>d_out × r"]
+    B --> S["× α / r"]
+    W --> P(("+"))
+    S --> P
+    P --> H["h<br/>(d_out)"]

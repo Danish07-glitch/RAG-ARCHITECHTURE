@@ -1,0 +1,8 @@
+%% Figure 8.4 — Where the main PEFT methods attach to a transformer block. All of them leave the original weights untouched.
+%% Source: 08_Fine_Tuning_and_Customization.md (line 830)
+flowchart TB
+    IN["Input tokens"] --> PRE["Prompt tuning / prefix tuning<br/>trainable vectors prepended to<br/>the input or to every layer's keys and values"]
+    PRE --> ATT["Attention: q, k, v, o projections<br/>LoRA adds B·A beside each frozen matrix;<br/>IA³ rescales k and v"]
+    ATT --> AD["Adapter (Houlsby)<br/>small bottleneck MLP<br/>inserted after a sublayer"]
+    AD --> MLP["MLP: gate, up, down projections<br/>LoRA beside each matrix;<br/>IA³ rescales the hidden activations"]
+    MLP --> OUT["Next block"]

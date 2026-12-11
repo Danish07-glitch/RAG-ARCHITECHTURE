@@ -1,0 +1,7 @@
+%% Figure 9.1 — The spectrum of control. Moving right gives the model more decisions: more flexibility, and more ways to fail, more cost per task and more variance between runs.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 173)
+flowchart LR
+    A["Single call<br/>prompt in,<br/>answer out"] --> B["Chain<br/>fixed steps,<br/>each a model call"]
+    B --> C["Router<br/>the model picks<br/>one of N branches"]
+    C --> D["Orchestrator–workers<br/>the model splits work,<br/>code runs the parts"]
+    D --> E["Agent loop<br/>the model picks every step<br/>until it decides to stop"]

@@ -1,0 +1,15 @@
+%% Figure 4.2 — Evaluation-driven prompt development. Production failures go back into the evaluation set, so the set grows with every incident.
+%% Source: 04_Prompt_Engineering.md (line 141)
+flowchart TB
+    subgraph S1["Set up once"]
+        direction LR
+        A["Define the task and<br/>measurable success<br/>criteria"] --> B["Build an evaluation set<br/>representative inputs,<br/>edge cases, expected outputs"]
+        B --> C["Write the simplest<br/>baseline prompt"]
+    end
+    subgraph S2["Iterate"]
+        direction LR
+        D["Run it and read<br/>the failures"] --> E["Group failures and fix<br/>the largest group with<br/>one change"]
+        E --> F["Compare on the same<br/>items with a paired test"]
+        F --> G["Ship behind a version;<br/>monitor production"]
+    end
+    S1 --> S2

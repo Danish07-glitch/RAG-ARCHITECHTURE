@@ -1,0 +1,8 @@
+%% Figure 7.3 — The checked RAG graph. The loop is visible in the graph, bounded by the state, and every step is checkpointed.
+%% Source: 07_Frameworks_and_Ecosystem.md (line 1720)
+flowchart LR
+    S(["START"]) --> R["retrieve<br/>k passages"]
+    R --> G["generate<br/>Answer + sources"]
+    G -- "supported, or<br/>second attempt" --> E(["END"])
+    G -- "not supported" --> W["widen<br/>k = k + 3"]
+    W --> R

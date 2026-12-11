@@ -1,0 +1,12 @@
+%% Figure 8.1 — Choosing between prompting, RAG and fine-tuning. Fine-tuning addresses behavior; retrieval addresses knowledge; many production systems end up with both.
+%% Source: 08_Fine_Tuning_and_Customization.md (line 183)
+flowchart TB
+    S["A task the model<br/>does not do well enough"] --> P("Does better prompting<br/>reach the target?")
+    P -- "yes" --> PR["Ship the prompt"]
+    P -- "no" --> K("Is the gap missing<br/>or changing knowledge?")
+    K -- "yes" --> R["RAG<br/>(Chapter 6)"]
+    K -- "no: behavior,<br/>format, skill,<br/>cost or latency" --> D("Hundreds of good examples<br/>and an evaluation set?")
+    D -- "no" --> DATA["Build the evaluation set<br/>and the data first<br/>(§8.8, §8.9)"]
+    D -- "yes" --> FT["Fine-tune with LoRA;<br/>full fine-tuning only<br/>if LoRA falls short"]
+    R --> BOTH("Does the model still<br/>misuse the retrieved context?")
+    BOTH -- "yes" --> FT

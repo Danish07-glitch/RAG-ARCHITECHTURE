@@ -1,0 +1,16 @@
+%% Figure 4.5 — One tool-calling round trip. The application sits between the model and every tool, which is where validation, permission checks and logging belong.
+%% Source: 04_Prompt_Engineering.md (line 1360)
+sequenceDiagram
+    participant U as User
+    participant A as Your app
+    participant M as Model
+    participant T as Tool (your code)
+    U->>A: "Where is my order A-1042?"
+    A->>M: system prompt + tool schemas + message
+    M-->>A: tool call: get_order_status({"order_id": "A-1042"})
+    A->>A: validate arguments, check permissions
+    A->>T: get_order_status("A-1042")
+    T-->>A: {"status": "shipped", ...}
+    A->>M: conversation + tool result
+    M-->>A: "Your order shipped with DHL and should arrive on 9 December."
+    A-->>U: final answer

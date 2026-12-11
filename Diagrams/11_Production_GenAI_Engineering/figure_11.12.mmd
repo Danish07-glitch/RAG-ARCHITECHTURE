@@ -1,0 +1,9 @@
+%% Figure 11.12 — Two kinds of credentials, one principal: everything downstream uses only the verified tenant, subject and roles.
+%% Source: 11_Production_GenAI_Engineering.md (line 5043)
+flowchart TB
+    K["API key<br/>(machines)"] --> V1["Look up the key id,<br/>compare the secret's hash"]
+    T["Entra ID token<br/>(people, apps)"] --> V2["Check signature, expiry,<br/>audience, issuer, scope"]
+    V1 --> P["Principal:<br/>tenant, subject, roles"]
+    V2 --> P
+    P --> R["Role checks<br/>(RBAC)"]
+    P --> S["Tenant scope: database rows,<br/>retrieval, cache, limits"]

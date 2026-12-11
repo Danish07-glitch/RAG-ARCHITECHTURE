@@ -1,0 +1,7 @@
+%% Figure 3.10 — Prefix caching with paged KV memory. Requests that share a prefix share its cache blocks, so the prefix is prefilled once instead of once per request.
+%% Source: 03_Large_Language_Models.md (line 1978)
+flowchart TB
+    S["Shared prefix: system prompt + tool definitions<br/>KV blocks computed once, reference-counted"]
+    S --> A["Request A<br/>own blocks: question + answer"]
+    S --> B["Request B<br/>own blocks: question + answer"]
+    S --> C["Request C<br/>own blocks: question + answer"]

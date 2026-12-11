@@ -1,0 +1,13 @@
+%% Figure 9.15 — Handling a tool failure. Code absorbs transient errors; the model sees only what it can act on; budgets bound the whole process.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 3735)
+flowchart TB
+    CALL["Tool call"] --> R{"Result"}
+    R -- "ok" --> OBS["Observation to the model"]
+    R -- "transient error" --> RT{"Attempts left?<br/>Operation idempotent?"}
+    RT -- "yes" --> WAIT["Wait: exponential backoff<br/>with jitter, honor Retry-After"] --> CALL
+    RT -- "no" --> MSG["Actionable error message"]
+    R -- "permanent error" --> MSG
+    MSG --> OBS
+    OBS --> B{"Budget left?"}
+    B -- "yes" --> M["Model decides:<br/>other tool, ask the user, explain"]
+    B -- "no" --> ESC["Stop: partial answer,<br/>hand-off, or clear failure"]

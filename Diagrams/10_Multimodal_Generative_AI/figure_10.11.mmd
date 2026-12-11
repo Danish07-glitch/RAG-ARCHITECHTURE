@@ -1,0 +1,16 @@
+%% Figure 10.11 — A streamed cascade. The user hears the first sentence while the LLM is still writing the second; only the stages before the first audio count toward the wait.
+%% Source: 10_Multimodal_Generative_AI.md (line 2458)
+sequenceDiagram
+    participant U as User
+    participant V as VAD / turn detector
+    participant S as Speech-to-text
+    participant L as LLM
+    participant T as Text-to-speech
+    U->>V: speech ... then silence
+    Note over V: wait to be sure the turn has ended
+    V->>S: end of turn
+    S->>L: final transcript
+    L-->>T: first sentence (streamed)
+    T-->>U: first audio
+    L-->>T: next sentences while audio plays
+    T-->>U: rest of the reply

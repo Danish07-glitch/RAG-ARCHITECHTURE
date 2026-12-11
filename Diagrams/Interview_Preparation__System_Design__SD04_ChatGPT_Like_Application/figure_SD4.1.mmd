@@ -1,0 +1,14 @@
+%% Figure SD4.1 — A stateless chat service streams replies; a context builder assembles each request from stored history, memories and files; a router picks the model by tier and task; slow work such as titles and memory extraction runs in the background.
+%% Source: Interview_Preparation/System_Design/SD04_ChatGPT_Like_Application.md (line 60)
+flowchart LR
+    C["Web and mobile<br/>clients"] --> GW["Gateway<br/>auth, tier limits"]
+    GW --> CS["Chat service<br/>stateless, SSE"]
+    CS --> CB["Context builder<br/>history, memories, files"]
+    CB --> DB[("Conversations<br/>by user")]
+    CB --> MS[("Memory store")]
+    CS --> MOD["Moderation<br/>input and output"]
+    CS --> RT["Model router<br/>tier, task, fallback"]
+    RT --> M1["Small model"]
+    RT --> M2["Large model"]
+    CS --> TL["Tools: web search,<br/>file parsing, sandbox"]
+    CS -.-> Q["Queue"] -.-> BG["Background: titles,<br/>memory extraction"]

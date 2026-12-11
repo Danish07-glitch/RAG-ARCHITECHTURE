@@ -1,0 +1,15 @@
+%% Figure 13.1 — The capstone architecture. Solid arrows carry a request; dotted arrows carry observations out of the service and releases into it.
+%% Source: 13_Capstone_and_Career_Launch.md (line 267)
+flowchart LR
+    U["User<br/>(browser or API)"] --> G["Gateway<br/>sign-in, rate limits"]
+    G --> A["Assistant API<br/>FastAPI, streaming"]
+    A --> O["Orchestrator<br/>answer or act"]
+    O --> R["Retriever<br/>hybrid + rerank<br/>access filter"]
+    R --> S[("Index and<br/>documents")]
+    O --> T["Tools<br/>permission check"]
+    T --> Q["Approval<br/>queue"]
+    O --> M["Model client<br/>provider-agnostic"]
+    M --> H["Hosted API"]
+    M --> L["Local model<br/>server"]
+    A -.-> OB["Traces, metrics,<br/>cost, feedback"]
+    CI["CI: tests,<br/>evaluation gate"] -.-> A

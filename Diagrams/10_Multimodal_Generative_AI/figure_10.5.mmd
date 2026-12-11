@@ -1,0 +1,10 @@
+%% Figure 10.5 — Image splitting in SmolVLM's processor, as configured by default. A 384-pixel image becomes 1,088 tokens; with splitting turned off, any image becomes a single 512-pixel tile of 64 tokens.
+%% Source: 10_Multimodal_Generative_AI.md (line 845)
+flowchart LR
+    IMG["Image, any size<br/>e.g. 384 × 384"] --> RS["Resize so the long edge<br/>is 2,048 px<br/>(small images are enlarged)"]
+    RS --> TL["Cut into 512-px tiles<br/>4 × 4 = 16 tiles"]
+    RS --> GL["Plus the whole image<br/>shrunk to 512 px"]
+    TL --> ENC["SigLIP encoder<br/>32 × 32 patches per tile"]
+    GL --> ENC
+    ENC --> PS["Pixel shuffle<br/>16 patches → 1 token:<br/>64 tokens per tile"]
+    PS --> OUT["17 × 64 =<br/>1,088 image tokens"]

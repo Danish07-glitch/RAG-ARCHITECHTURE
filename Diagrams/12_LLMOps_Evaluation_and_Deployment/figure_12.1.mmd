@@ -1,0 +1,12 @@
+%% Figure 12.1 — The LLMOps lifecycle. Every change goes around the loop; production failures come back as test cases.
+%% Source: 12_LLMOps_Evaluation_and_Deployment.md (line 228)
+flowchart TB
+    D["1. Define<br/>task, users, risks,<br/>success criteria"] --> G["2. Data<br/>golden set, slices,<br/>traces from production"]
+    G --> B["3. Build<br/>prompt, retrieval,<br/>tools, fine-tune"]
+    B --> E["4. Evaluate offline<br/>metrics, judges,<br/>safety, cost"]
+    E --> R{"5. Release gate<br/>better, or not worse,<br/>on every slice?"}
+    R -- "no" --> B
+    R -- "yes" --> S["6. Deploy in stages<br/>shadow, canary,<br/>A/B test"]
+    S --> M["7. Monitor online<br/>feedback, drift,<br/>sampled review"]
+    M --> L["8. Learn<br/>failures become<br/>new test cases"]
+    L --> G

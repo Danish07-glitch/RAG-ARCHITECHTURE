@@ -1,0 +1,9 @@
+%% Figure 9.7 — Reflection with external feedback. The check is code or the environment; the model sees its error and tries again, within a retry budget.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 1909)
+flowchart LR
+    T["Task"] --> G["Model: attempt"]
+    G --> X["Execute or check:<br/>run, test, validate"]
+    X -->|"passes"| D["Done"]
+    X -->|"error, empty,<br/>fails a check"| F["Feedback to the model:<br/>the error itself"]
+    F --> G
+    X -->|"retries used up"| E["Stop: report<br/>or escalate"]

@@ -1,0 +1,12 @@
+%% Figure 10.16 — Three indexing strategies for multimodal RAG. They can be combined, with the rankings fused as in §5.5.
+%% Source: 10_Multimodal_Generative_AI.md (line 3513)
+flowchart TD
+    D["Documents with images,<br/>charts and scans"] --> A["1. Convert to text<br/>OCR + VLM captions<br/>at ingestion"]
+    D --> B["2. Embed images<br/>in a shared space<br/>(CLIP-style)"]
+    D --> C["3. Embed page images<br/>with a VLM retriever<br/>(ColPali-style, multi-vector)"]
+    A --> TI["Text index<br/>(Chapters 5–6)"]
+    B --> II["Image vector index"]
+    C --> PI["Page index<br/>late interaction"]
+    TI --> G["Generator<br/>text LLM, or a VLM<br/>given the retrieved images"]
+    II --> G
+    PI --> G

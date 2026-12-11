@@ -1,0 +1,7 @@
+%% Figure 6.15 — The agentic loop: the model calls retrieval as a tool until it decides it can answer.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 4729)
+flowchart LR
+    Q["Question"] --> M["Model decides<br/>the next step"]
+    M -->|"search(query)"| R["Retriever"]
+    R -->|"passages"| M
+    M -->|"enough evidence"| A["Answer with<br/>citations"]

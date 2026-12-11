@@ -1,0 +1,13 @@
+%% Figure 10.2 — CLIP's contrastive objective. The diagonal of the similarity matrix holds the true pairs; every other entry in a row or column is a negative.
+%% Source: 10_Multimodal_Generative_AI.md (line 306)
+flowchart LR
+    subgraph batch["A batch of N image–caption pairs"]
+        direction TB
+        IM["N images"] --> IE["Image encoder<br/>(ViT) + projection"]
+        TX["N captions"] --> TE["Text encoder<br/>(transformer) + projection"]
+    end
+    IE --> NI["N image vectors<br/>normalized"]
+    TE --> NT["N caption vectors<br/>normalized"]
+    NI --> S["N × N cosine similarities<br/>÷ temperature"]
+    NT --> S
+    S --> LOSS["Cross-entropy both ways:<br/>each image picks its caption,<br/>each caption picks its image"]

@@ -1,0 +1,14 @@
+%% Figure SD5.1 — Every request carries a tenant taken from the verified credential; retrieval, quotas, configuration, credentials and logs are all scoped by it, and refunds pass an approval step before the tool runtime calls the tenant's order system.
+%% Source: Interview_Preparation/System_Design/SD05_Multi_Tenant_AI_Assistant.md (line 53)
+flowchart LR
+    A["Support agent<br/>(helpdesk app)"] --> GW["Gateway<br/>tenant from credential"]
+    GW --> CP["Copilot service"]
+    CP --> CFG[("Tenant config<br/>policies, limits, tone")]
+    CP --> RET["Retrieval in the<br/>tenant's namespace"] --> IX[("Article index<br/>per tenant")]
+    CP --> LLM["Model gateway<br/>per-tenant quotas"]
+    CP --> TOOLS["Tool runtime"]
+    TOOLS --> SEC[("Secrets manager<br/>per-tenant credentials")]
+    TOOLS --> OS["Tenant order<br/>systems"]
+    TOOLS -- "refund" --> AP["Approval:<br/>agent or manager"]
+    CP --> A
+    CP -.-> LOG[("Usage and audit,<br/>tagged by tenant")]

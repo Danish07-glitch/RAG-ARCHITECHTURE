@@ -1,0 +1,7 @@
+%% Figure 6.17 — A router sends each query to the source that can answer it. Fan-out instead queries all sources and merges the results.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 5265)
+flowchart LR
+    Q["Query"] --> RT("Router")
+    RT -->|"policy question"| I1[("Policies")]
+    RT -->|"ticket lookup"| I2[("Tickets")]
+    RT -->|"counts, totals"| SQL[("Orders database")]

@@ -1,0 +1,20 @@
+%% Figure P6.1 — Each page goes to the cheapest reader that can be trusted with it, every value is checked in code, and whatever the pipeline cannot vouch for reaches a person with the values filled in.
+%% Source: Projects/P6_Multimodal_Document_Intelligence.md (line 115)
+flowchart TD
+    U["Upload<br/>PDF bytes"] --> H{"Seen this file?<br/>SHA-256"}
+    H -->|"yes"| R0["Return the<br/>stored decision"]
+    H -->|"no"| L["Open with limits<br/>pages, size, password"]
+    L --> P{"Each page: visible,<br/>plausible text layer?"}
+    P -->|"yes"| T["Text layer<br/>words with positions"]
+    P -->|"no, garbage, or<br/>a hidden OCR layer"| O["Our OCR<br/>deskew, detect, recognize"]
+    O --> C{"OCR confidence<br/>above the threshold?"}
+    C -->|"yes"| OL["OCR lines"]
+    C -->|"no"| V["Page image for<br/>a vision model"]
+    T --> E["Extract one schema<br/>template or model"]
+    OL --> E
+    V --> E
+    E --> K{"Checks in code: arithmetic,<br/>tax, date, vendor,<br/>printed values, duplicates"}
+    K -->|"all pass and<br/>no hard page"| A["Accepted<br/>by the pipeline"]
+    K -->|"any finding"| Q["Review queue<br/>values filled in"]
+    Q -->|"corrected: checks<br/>pass, or a reason"| A2["Accepted<br/>by the reviewer"]
+    Q -->|"with a reason"| X["Rejected"]

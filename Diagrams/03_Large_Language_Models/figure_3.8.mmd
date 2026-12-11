@@ -1,0 +1,10 @@
+%% Figure 3.8 — Defense in depth against hallucination. Each layer catches some errors that the others miss, and monitoring measures what still gets through.
+%% Source: 03_Large_Language_Models.md (line 1811)
+flowchart TB
+    Q["User question"] --> R["Ground<br/>retrieve sources,<br/>call tools"]
+    R --> G["Generate<br/>cite sources;<br/>abstaining allowed"]
+    G --> V["Verify<br/>claims vs sources,<br/>schema, agreement"]
+    V -- "pass" --> U["Answer with<br/>citations"]
+    V -- "fail or low<br/>confidence" --> F["Fallback<br/>abstain, ask a question,<br/>or escalate to a human"]
+    U --> M["Monitor<br/>sampled review,<br/>feedback, eval set"]
+    F --> M

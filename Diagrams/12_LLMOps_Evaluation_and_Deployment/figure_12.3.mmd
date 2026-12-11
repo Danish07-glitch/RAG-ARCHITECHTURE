@@ -1,0 +1,16 @@
+%% Figure 12.3 — One change from idea to production. Each arrow is a decision that leaves a record; the loop from monitoring back to the golden set is what makes the next release safer than this one.
+%% Source: 12_LLMOps_Evaluation_and_Deployment.md (line 4734)
+flowchart TB
+    A["1. Frame the change<br/>metric, guardrails, margin"] --> B["2. Golden set<br/>new billing items, hashed"]
+    B --> C["3. Develop on the dev split<br/>held-out set untouched"]
+    C --> D["4. Offline evaluation<br/>tracked run, per-item results"]
+    D --> E["5. Release gate in CI<br/>paired, slices, must-pass"]
+    E --> F["6. Build once<br/>image digest, prompt version"]
+    F --> G["7. Staging and smoke test"]
+    G --> H["8. Shadow, then canary"]
+    H --> I["9. A/B test<br/>sequential boundary"]
+    I --> J["10. Promote<br/>move alias, record the run"]
+    J --> K["11. Monitor<br/>judged samples, drift, feedback"]
+    K -->|"failures become test items"| B
+    H -->|"guardrail breached"| R["Roll back<br/>previous digest or alias"]
+    I -->|"guardrail breached"| R

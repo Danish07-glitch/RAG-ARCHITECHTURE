@@ -1,0 +1,9 @@
+%% Figure 2.14 — Ways to adapt a pretrained model, roughly ordered from cheapest to most expensive. Chapter 8 (§8.1) turns this into a decision framework.
+%% Source: 02_Deep_Learning_and_NLP.md (line 2235)
+flowchart TB
+    P["Pretrained model<br/>(self-supervised, trained once at great cost)"] --> A["Prompting and in-context learning<br/>no training · minutes · Chapter 4"]
+    P --> B["Retrieval-augmented generation<br/>no training, adds knowledge · Chapter 6"]
+    P --> C["Feature extraction (linear probe)<br/>frozen model + small head · §2.13"]
+    P --> D["Parameter-efficient fine-tuning<br/>LoRA / QLoRA, ~0.1–2% of weights · Chapter 8"]
+    P --> E["Full fine-tuning<br/>every weight updated · §2.13, Chapter 8"]
+    P --> F["Instruction tuning and preference alignment<br/>SFT, RLHF, DPO · §3.7, Chapter 8"]

@@ -1,0 +1,15 @@
+%% Figure 3.5 — One generation step. Everything up to the logits is the model; everything after is the decoding algorithm, which you control (§3.6).
+%% Source: 03_Large_Language_Models.md (line 923)
+flowchart TB
+    subgraph MD["The model"]
+        direction LR
+        H["Final hidden state<br/>576 values"] --> L["lm_head<br/>576 → 49,152"]
+        L --> Z["Logits<br/>one score per token"]
+    end
+    subgraph DA["The decoding algorithm"]
+        direction LR
+        P["Logit processors<br/>penalties, temperature,<br/>top-k / top-p / min-p"] --> S["softmax<br/>probabilities"]
+        S --> C["Choose a token<br/>argmax (greedy) or<br/>random draw (sampling)"]
+        C --> T["Append it to the<br/>input and repeat"]
+    end
+    MD --> DA

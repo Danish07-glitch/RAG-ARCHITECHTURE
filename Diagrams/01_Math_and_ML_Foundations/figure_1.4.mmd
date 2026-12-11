@@ -1,0 +1,12 @@
+%% Figure 1.4 — Computational graph of a single neuron y = tanh(w1·x1 + w2·x2 + b). The forward pass flows left to right; gradients flow right to left.
+%% Source: 01_Math_and_ML_Foundations.md (line 730)
+flowchart LR
+    x1(["x1 = 2.0"]) --> m1["* (w1·x1)"]
+    w1(["w1 = -0.5"]) --> m1
+    x2(["x2 = -1.0"]) --> m2["* (w2·x2)"]
+    w2(["w2 = 1.5"]) --> m2
+    m1 --> s["+ (sum)"]
+    m2 --> s
+    b(["b = 0.8"]) --> s
+    s --> t["tanh"]
+    t --> y(["y = -0.9354"])

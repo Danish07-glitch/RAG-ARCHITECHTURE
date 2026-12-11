@@ -1,0 +1,13 @@
+%% Figure P5.2 — The routing log is the source of the next training set; a new adapter reaches traffic only through shadow traffic and a canary.
+%% Source: Projects/P5_Fine_Tuned_LLM_App.md (line 811)
+flowchart LR
+    C["Support platform<br/>chat, email, forms"] --> R["Routing API<br/>model + threshold"]
+    R -->|"auto"| Q["Intent queues<br/>teams, templates"]
+    R -->|"person"| T["Triage<br/>suggestion shown"]
+    T --> Q
+    R --> L[("Routing log<br/>decisions, versions")]
+    Q -->|"re-routes"| L
+    T -->|"labels"| L
+    L --> D["Labelled data<br/>triage, re-routes,<br/>audit sample"]
+    D --> N["Retrain, evaluate on<br/>the fixed test set"]
+    N -->|"manifest, shadow,<br/>then a canary"| R

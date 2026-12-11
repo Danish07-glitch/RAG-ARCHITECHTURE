@@ -1,0 +1,14 @@
+%% Figure P5.1 — Three candidates are measured on the same messages; the threshold comes from the development set, and the API routes alone only when the reply is a valid intent with enough confidence.
+%% Source: Projects/P5_Fine_Tuned_LLM_App.md (line 122)
+flowchart TD
+    D["Banking77<br/>77 intents"] --> S["Fixed samples: train 20,<br/>dev 5, test 13 per intent"]
+    S --> B["Embeddings +<br/>logistic regression"]
+    S --> P["Qwen2.5-0.5B prompted<br/>with the 77 names"]
+    S --> F["Qwen2.5-0.5B + LoRA<br/>short instruction only"]
+    B --> E["Same 1,001 test messages:<br/>accuracy, paired tests,<br/>accuracy at coverage"]
+    P --> E
+    F --> E
+    E --> T["Threshold chosen on<br/>the dev set for the target"]
+    T --> A{"API: a valid intent<br/>and confidence at or<br/>above the threshold?"}
+    A -->|"yes"| Q["The intent's queue<br/>automatically"]
+    A -->|"no"| H["Triage: a person,<br/>with the suggestion"]

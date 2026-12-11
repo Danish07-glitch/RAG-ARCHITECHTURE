@@ -1,0 +1,6 @@
+%% Figure 4.3 — The instruction hierarchy. Each level may only narrow what the levels to its left allow. Content at the right end is data to be processed, however imperative its wording.
+%% Source: 04_Prompt_Engineering.md (line 278)
+flowchart LR
+    P["Provider policies<br/>set by the model vendor"] --> S["System / developer<br/>prompt: your<br/>application"]
+    S --> U["User messages<br/>requests from an<br/>authenticated person"]
+    U --> T["Tool results, documents,<br/>web pages, emails:<br/>data, never instructions"]

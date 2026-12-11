@@ -1,0 +1,9 @@
+%% Figure 10.10 — A diarization pipeline. Each stage has its own errors: VAD misses quiet speech, segments that straddle a speaker change blur two voices, and clustering must guess how many speakers there are.
+%% Source: 10_Multimodal_Generative_AI.md (line 2234)
+flowchart LR
+    A["Recording"] --> V["VAD<br/>keep speech regions"]
+    V --> S["Split into<br/>short segments"]
+    S --> E["Speaker embedding<br/>per segment"]
+    E --> C["Cluster the embeddings<br/>one cluster per speaker"]
+    C --> R["Who spoke when<br/>A: 0.0–4.2 s, B: 4.4–9.1 s"]
+    R --> J["Join with the ASR<br/>transcript's timestamps"]

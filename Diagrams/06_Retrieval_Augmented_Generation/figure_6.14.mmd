@@ -1,0 +1,7 @@
+%% Figure 6.14 — GraphRAG-style indexing. Local search answers from an entity's neighborhood; global search combines answers from the community summaries.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 4525)
+flowchart LR
+    C["Chunks"] --> E["LLM extracts<br/>entities, relations"]
+    E --> G["Entity graph"]
+    G --> K["Communities<br/>(Leiden)"]
+    K --> S["LLM summary<br/>per community"]

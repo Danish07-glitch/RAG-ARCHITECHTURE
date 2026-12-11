@@ -1,0 +1,11 @@
+%% Figure 9.3 — MCP's architecture. A host runs one client per server. Servers expose tools, resources and prompts; local servers run as subprocesses over stdio, remote ones over Streamable HTTP.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 852)
+flowchart LR
+    subgraph HOST["Host application (chat app, IDE, your agent)"]
+        C1["MCP client"]
+        C2["MCP client"]
+    end
+    C1 <-- "stdio: local process" --> S1["MCP server<br/>shop tools"]
+    C2 <-- "Streamable HTTP: remote" --> S2["MCP server<br/>another service"]
+    S1 --> DB[("Shop database")]
+    S2 --> API["Service API"]

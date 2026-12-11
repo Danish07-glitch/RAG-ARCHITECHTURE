@@ -1,0 +1,12 @@
+%% Figure 5.10 — The architecture most vector databases share. Writes become searchable immediately in a small exact segment, and indexes are built in the background; reads fan out over segments and shards and merge the results.
+%% Source: 05_Embeddings_and_Vector_Databases.md (line 2724)
+flowchart TB
+    subgraph W["Write path"]
+        direction LR
+        W1["Upsert: id,<br/>vector, metadata"] --> W2["Append to the<br/>write-ahead log"] --> W3["Small mutable<br/>segment, searched<br/>exactly"] --> W4["Background: build<br/>the index, merge,<br/>purge deletes"]
+    end
+    subgraph R["Read path"]
+        direction LR
+        R1["Query: vector,<br/>filter, k"] --> R2["Planner picks a<br/>filter strategy"] --> R3["Search every<br/>segment of<br/>every shard"] --> R4["Merge partial<br/>results; return<br/>the top k"]
+    end
+    W ~~~ R

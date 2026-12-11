@@ -1,0 +1,10 @@
+%% Figure 9.13 — A risk policy for tool calls. It runs in code, before the tool, on every call the model proposes.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 3353)
+flowchart TB
+    C["Proposed tool call"] --> A{"Allowed tool<br/>and within budget?"}
+    A -- "no" --> R["Refuse"]
+    A -- "yes" --> B{"Side effects?"}
+    B -- "no: read-only" --> RUN["Run"]
+    B -- "yes" --> D{"Reversible, low value,<br/>requester's own data?"}
+    D -- "yes" --> RR["Run and report<br/>(log, notify, allow undo)"]
+    D -- "no" --> H["Hold for approval<br/>(the user or staff)"]

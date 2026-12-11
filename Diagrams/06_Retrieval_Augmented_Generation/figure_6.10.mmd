@@ -1,0 +1,10 @@
+%% Figure 6.10 — Diagnosing a wrong answer. Each leaf points to a different part of the system.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 3860)
+flowchart TB
+    W["Wrong answer"] --> R("Gold evidence in the top k?")
+    R -->|no| CAND("In the candidate set, top 50–100?")
+    CAND -->|no| RF["Retrieval failure:<br/>query, chunking, index, filters"]
+    CAND -->|yes| RK["Ranking failure:<br/>fusion, reranker, k"]
+    R -->|yes| SUP("Is the answer supported by the context?")
+    SUP -->|no| GF["Generation failure:<br/>evidence ignored or misread"]
+    SUP -->|yes| EF["Reference or metric problem,<br/>or an outdated document"]

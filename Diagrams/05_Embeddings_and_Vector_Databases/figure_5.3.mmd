@@ -1,0 +1,6 @@
+%% Figure 5.3 — One sentence, three representations. The values come from our runs: bge-small's first four dimensions, the BM25 analyzer's terms with their IDF on SciFact, and the strongest SPLADE weights.
+%% Source: 05_Embeddings_and_Vector_Databases.md (line 904)
+flowchart TB
+    S["Statins reduce the risk<br/>of heart attacks."] --> D["Dense: bge-small<br/>384 numbers, none zero:<br/>−0.007, 0.010, −0.026,<br/>0.040, …"]
+    S --> B["Sparse: BM25 analyzer<br/>5 of 26,142 terms,<br/>weighted by IDF:<br/>statin 5.40, attack 4.98,<br/>heart 3.22, risk 2.02,<br/>reduc 1.85"]
+    S --> L["Learned sparse: SPLADE<br/>53 of 50,265 tokens:<br/>STAT 1.63, stat 1.58,<br/>cardiac 1.52, ins 1.51,<br/>Heart 1.39, …,<br/>reduction 0.82, …"]

@@ -1,0 +1,10 @@
+%% Figure 13.5 — Staying current as a loop that ends in recorded decisions, not in a longer reading list.
+%% Source: 13_Capstone_and_Career_Launch.md (line 1377)
+flowchart LR
+    S["Scan<br/>sources"] --> T{"Changes a<br/>decision?"}
+    T -- no --> N["Note it"]
+    T -- yes --> M["Measure on<br/>your evaluation"]
+    M --> D["Adopt, trial<br/>or hold"]
+    D --> R["Record it<br/>(decision log, ADR)"]
+    R --> S
+    N --> S

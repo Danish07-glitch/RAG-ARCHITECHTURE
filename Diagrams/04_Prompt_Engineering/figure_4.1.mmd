@@ -1,0 +1,20 @@
+%% Figure 4.1 — The anatomy of a production context. Static parts come first so that the shared prefix can be cached; the parts that change on every request come last.
+%% Source: 04_Prompt_Engineering.md (line 87)
+flowchart TB
+    subgraph S1["Static, every request"]
+        direction LR
+        A["System instructions<br/>role, task, rules,<br/>output format"] --> B["Tool definitions<br/>names, descriptions,<br/>JSON schemas"]
+        B --> C["Few-shot examples<br/>worked input/output<br/>pairs"]
+    end
+    subgraph S2["Dynamic, per request"]
+        direction LR
+        D["Retrieved context<br/>documents, records"] --> E["Conversation history<br/>earlier turns,<br/>tool results"]
+        E --> F["Latest user<br/>message"]
+    end
+    subgraph S3["What the model sees"]
+        direction LR
+        G["Chat template<br/>role markers,<br/>special tokens"] --> H["One token<br/>sequence"]
+        H --> I["Next-token<br/>distribution"]
+    end
+    S1 --> S2
+    S2 --> S3

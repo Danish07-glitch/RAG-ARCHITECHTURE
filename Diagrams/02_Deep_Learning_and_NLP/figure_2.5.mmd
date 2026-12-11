@@ -1,0 +1,12 @@
+%% Figure 2.5 — An RNN unrolled over four steps. Every cell is the same module with the same weights; the hidden state is the only channel through which $x_1$ can influence the output.
+%% Source: 02_Deep_Learning_and_NLP.md (line 860)
+flowchart LR
+    h0["h₀"] --> C1["RNN cell"]
+    x1["x₁"] --> C1
+    C1 -- "h₁" --> C2["RNN cell"]
+    x2["x₂"] --> C2
+    C2 -- "h₂" --> C3["RNN cell"]
+    x3["x₃"] --> C3
+    C3 -- "h₃" --> C4["RNN cell"]
+    x4["x₄"] --> C4
+    C4 -- "h₄" --> Y["output / loss"]

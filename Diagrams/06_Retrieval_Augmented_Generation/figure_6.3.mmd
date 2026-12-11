@@ -1,0 +1,6 @@
+%% Figure 6.3 — Attribute every wrong answer to one of the two pipelines before fixing anything.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 703)
+flowchart LR
+    W["Wrong answer"] --> F{"Gold passage<br/>in the context?"}
+    F -- "no" --> RF["Retrieval failure<br/>parsing, chunking, query,<br/>hybrid, filters, rerank"]
+    F -- "yes" --> GF["Generation failure<br/>prompt, order, distractors,<br/>model, decoding"]

@@ -1,0 +1,11 @@
+%% Figure 9.14 — Layers of agent evaluation. Each layer is cheaper and faster than the next; production failures become new end-to-end tasks.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 3521)
+flowchart TB
+    subgraph OFF["Offline, before release"]
+        U["Unit tests:<br/>tools, loop plumbing<br/>(scripted model, §9.4)"]
+        C["Component evals:<br/>tool selection, SQL,<br/>routing (§9.3, §9.7)"]
+        E["End-to-end task suite:<br/>outcome, trajectory,<br/>cost, pass^k"]
+    end
+    M["Online, after release:<br/>traces, sampled reviews,<br/>user feedback, incidents"]
+    U --> C --> E --> M
+    M -- "new failure cases" --> E

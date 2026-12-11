@@ -1,0 +1,5 @@
+%% Figure 10.14 — The forward process (solid) adds noise on a fixed schedule; the reverse process (dotted) removes it with a learned network. Only the reverse process needs training.
+%% Source: 10_Multimodal_Generative_AI.md (line 3188)
+flowchart LR
+    X0["x₀<br/>an image"] -->|"add noise"| X1["x₁"] -->|"add noise"| XD["..."] -->|"add noise"| XT["x_T<br/>pure noise"]
+    XT -.->|"learned denoising step"| XR["..."] -.->|"learned step"| XS["x₁"] -.->|"learned step"| XN["a new image"]

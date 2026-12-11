@@ -1,0 +1,21 @@
+%% Figure 2.9 — The original encoder–decoder transformer (post-norm, as published). Residual connections around every sublayer are implied by each "Add & LayerNorm".
+%% Source: 02_Deep_Learning_and_NLP.md (line 1535)
+flowchart TB
+    subgraph D["Decoder × 6"]
+        direction TB
+        DI["Target embeddings + positions<br/>(shifted right)"] --> DSA["Masked multi-head self-attention<br/>(causal)"]
+        DSA --> DAN1["Add & LayerNorm"]
+        DAN1 --> DCA["Cross-attention<br/>Q from decoder, K/V from encoder"]
+        DCA --> DAN2["Add & LayerNorm"]
+        DAN2 --> DFF["Feed-forward network"]
+        DFF --> DAN3["Add & LayerNorm"]
+    end
+    subgraph E["Encoder × 6"]
+        direction TB
+        EI["Source embeddings + positions"] --> ESA["Multi-head self-attention<br/>(bidirectional)"]
+        ESA --> EAN1["Add & LayerNorm"]
+        EAN1 --> EFF["Feed-forward network"]
+        EFF --> EAN2["Add & LayerNorm"]
+    end
+    EAN2 -- "encoder output<br/>(keys and values)" --> DCA
+    DAN3 --> LIN["Linear + softmax<br/>→ next-token probabilities"]

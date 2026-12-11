@@ -1,0 +1,13 @@
+%% Figure 10.13 — The modality gap, schematically. Within each region, similar content is close; across regions, matched pairs are closer than unmatched ones, but every cross-modal similarity is low.
+%% Source: 10_Multimodal_Generative_AI.md (line 2988)
+flowchart LR
+    subgraph IMG["Image region"]
+        I1["photo of a dog"]
+        I2["photo of a cat"]
+    end
+    subgraph TXT["Text region"]
+        T1["'a dog in the snow'"]
+        T2["'a cat at night'"]
+    end
+    I1 -. "matched pair:<br/>closest text to the image,<br/>still far in absolute terms" .- T1
+    I2 -. "matched pair" .- T2

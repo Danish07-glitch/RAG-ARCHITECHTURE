@@ -1,0 +1,8 @@
+%% Figure 10.7 — A classic OCR pipeline. Each stage is a small specialized network; reading order is usually plain code, and often the weakest link.
+%% Source: 10_Multimodal_Generative_AI.md (line 1173)
+flowchart LR
+    P["Page image"] --> DET["Text detection<br/>(e.g., DBNet):<br/>a box around each line"]
+    DET --> CLS["Orientation<br/>classifier:<br/>is the line upside down?"]
+    CLS --> REC["Recognition<br/>(CRNN-style):<br/>line image → characters"]
+    REC --> ORD["Reading order<br/>sort boxes into lines,<br/>lines into a page"]
+    ORD --> TXT["Text + boxes<br/>+ confidence"]

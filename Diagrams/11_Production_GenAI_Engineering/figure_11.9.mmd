@@ -1,0 +1,9 @@
+%% Figure 11.9 — Choosing a parallelism layout: the smallest group of GPUs that holds the weights and the KV cache, then replicas.
+%% Source: 11_Production_GenAI_Engineering.md (line 3921)
+flowchart TD
+    A{"Weights + enough KV cache<br/>fit on one GPU?"} -->|yes| R["One GPU per replica;<br/>add replicas"]
+    A -->|no| B{"Fit on the GPUs<br/>of one server?"}
+    B -->|yes| T["Tensor parallelism<br/>across those GPUs"]
+    B -->|no| P["Tensor parallelism inside each server,<br/>pipeline parallelism across servers"]
+    T --> R2["Replicas of that group<br/>for throughput"]
+    P --> R2

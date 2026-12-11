@@ -1,0 +1,10 @@
+%% Figure P8.2 — The life of an action. Each transition is one conditional update in the database, so it happens once however many requests race for it, and every state survives a restart.
+%% Source: Projects/P8_Enterprise_AI_Assistant.md (line 173)
+stateDiagram-v2
+    [*] --> pending: a user with the tool's role submits
+    pending --> rejected: an approver declines
+    pending --> approved: an approver who is not the requester accepts
+    approved --> executed: the tool runs, keyed by the action id
+    approved --> approved: the tool fails, retried later by resume
+    rejected --> [*]
+    executed --> [*]

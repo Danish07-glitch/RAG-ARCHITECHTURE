@@ -1,0 +1,7 @@
+%% Figure 9.10 — The agent loop of §9.4 as a graph. The conditional edge after the model replaces the `if` statement in the loop; the checkpointer saves the state after every step.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 2698)
+flowchart LR
+    S(["START"]) --> A["agent<br/>one model call"]
+    A -- "tool calls" --> T["tools<br/>ToolNode runs them"]
+    T --> A
+    A -- "no tool calls" --> E(["END"])

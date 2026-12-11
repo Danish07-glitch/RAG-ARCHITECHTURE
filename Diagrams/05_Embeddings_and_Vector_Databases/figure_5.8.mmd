@@ -1,0 +1,17 @@
+%% Figure 5.8 — The layers of an HNSW graph. A search enters at the top, moves greedily across the sparse upper layers to the right region, and runs a full beam search only in the dense bottom layer.
+%% Source: 05_Embeddings_and_Vector_Databases.md (line 2463)
+flowchart TB
+    subgraph L2["Layer 2: long links"]
+        direction LR
+        A2(("A")) --- E2(("E"))
+    end
+    subgraph L1["Layer 1: medium links"]
+        direction LR
+        A1(("A")) --- C1(("C")) --- E1(("E")) --- G1(("G"))
+    end
+    subgraph L0["Layer 0: every node"]
+        direction LR
+        A0(("A")) --- B0(("B")) --- C0(("C")) --- D0(("D")) --- E0(("E")) --- F0(("F")) --- G0(("G")) --- H0(("H"))
+    end
+    L2 -.->|"descend at the best node"| L1
+    L1 -.->|"descend at the best node"| L0

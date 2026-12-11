@@ -1,0 +1,9 @@
+%% Figure 1.3 — The same logits under three temperatures. The steepest line is T = 0.5 and the flattest is T = 2.0. Lower temperature concentrates probability on the top token.
+%% Source: 01_Math_and_ML_Foundations.md (line 489)
+xychart-beta
+    title "Softmax of logits [2, 1, 0.5, -1] at T = 0.5, 1.0, 2.0"
+    x-axis ["token A", "token B", "token C", "token D"]
+    y-axis "probability" 0 --> 1
+    line [0.842, 0.114, 0.042, 0.002]
+    line [0.609, 0.224, 0.136, 0.030]
+    line [0.434, 0.263, 0.205, 0.097]

@@ -1,0 +1,16 @@
+%% Figure 11.1 — Reference architecture of an LLM service: a stateless service, shared state in Redis and Postgres, models at providers or on your own GPUs.
+%% Source: 11_Production_GenAI_Engineering.md (line 220)
+flowchart LR
+    U["Clients<br/>web, mobile, services"] --> G["Gateway / load balancer<br/>TLS, timeouts, WAF"]
+    G --> S["LLM service (FastAPI)<br/>auth, limits, cache, guard,<br/>orchestration, LLM client"]
+    S --> R[("Redis<br/>rate limits, caches,<br/>job streams")]
+    S --> D[("Postgres<br/>conversations, usage,<br/>pgvector")]
+    S --> P["Model providers<br/>Anthropic, OpenAI"]
+    S --> E["Self-hosted engine<br/>vLLM / SGLang on GPUs"]
+    R --> W["Workers<br/>ingestion, batch jobs,<br/>long tasks"]
+    W --> D
+    W --> P
+    S -.-> O["Telemetry<br/>OpenTelemetry collector:<br/>traces, metrics, logs"]
+    W -.-> O
+    K["Secrets manager<br/>Key Vault, Secrets Manager"] -.-> S
+    K -.-> W

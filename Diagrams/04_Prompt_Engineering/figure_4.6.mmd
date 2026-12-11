@@ -1,0 +1,19 @@
+%% Figure 4.6 — A support-ticket chain. Models interpret and write; code makes the policy decision and checks the result.
+%% Source: 04_Prompt_Engineering.md (line 1791)
+flowchart TB
+    subgraph S1["Understand: LLM, JSON out"]
+        direction LR
+        A["Customer<br/>message"] --> B["Route<br/>refund, order status<br/>or other"]
+        B --> C["Extract the refund<br/>request: order ID,<br/>amount"]
+    end
+    subgraph S2["Decide: plain code"]
+        direction LR
+        D["Policy gate<br/>large refunds go<br/>to a human agent"] --> E["Facts the reply<br/>is allowed to use"]
+    end
+    subgraph S3["Respond: LLM, code checks"]
+        direction LR
+        F["Draft the<br/>reply"] --> G["Check the reply<br/>length, forbidden<br/>promises"]
+        G --> H["Revise once<br/>if a check fails"]
+    end
+    S1 --> S2
+    S2 --> S3

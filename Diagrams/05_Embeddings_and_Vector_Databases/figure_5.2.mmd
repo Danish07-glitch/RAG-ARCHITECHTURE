@@ -1,0 +1,6 @@
+%% Figure 5.2 — What happens when you call an embedding model. Two of the four steps change the input silently: the role prompt and the truncation.
+%% Source: 05_Embeddings_and_Vector_Databases.md (line 451)
+flowchart LR
+    A["Text and its role:<br/>query or document"] --> B["Add the role's<br/>prompt, if the<br/>model uses one"]
+    B --> C["Tokenize; drop<br/>every token past<br/>max_seq_length"]
+    C --> D["Transformer,<br/>pooling,<br/>normalization"]

@@ -1,0 +1,11 @@
+%% Figure 9.2 — The parts of an agent. The runtime owns the loop and calls the model, which only proposes actions. Tools act on the world; guardrails and permissions constrain both the runtime and the tools.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 259)
+flowchart TB
+    U["User or trigger"] --> R["Runtime: the control loop<br/>budgets · stopping rules · retries"]
+    M["Model<br/>instructions + context<br/>→ next action"] <--> R
+    R <--> T["Tools<br/>actions with schemas,<br/>results become<br/>observations"]
+    R <--> S["State<br/>task progress,<br/>checkpoints"]
+    R <--> MEM["Memory<br/>conversation,<br/>long-term facts"]
+    G["Guardrails and permissions<br/>input checks · allowed tools<br/>· approvals"] -.-> R
+    G -.-> T
+    R --> O["Traces and<br/>metrics"]

@@ -1,0 +1,8 @@
+%% Figure 10.8 — Whisper is an encoder–decoder transformer. Special tokens at the start of the decoder's input select the language and the task; time tokens, when enabled, mark segment boundaries.
+%% Source: 10_Multimodal_Generative_AI.md (line 1600)
+flowchart LR
+    A["Audio<br/>up to 30 s, 16 kHz"] --> M["Log-mel spectrogram<br/>80 × 3,000 frames<br/>(padded to 30 s)"]
+    M --> E["Encoder<br/>2 conv layers, the second<br/>halving the frame rate,<br/>+ transformer blocks<br/>→ 1,500 vectors"]
+    E --> D["Decoder<br/>cross-attends to the encoder,<br/>writes tokens"]
+    P["Prompt tokens<br/>⟨startoftranscript⟩ ⟨en⟩<br/>⟨transcribe⟩ ⟨notimestamps⟩"] --> D
+    D --> T["Transcript<br/>with punctuation, casing,<br/>optional timestamps"]

@@ -1,0 +1,21 @@
+%% Figure 3.7 — Three post-training recipes after supervised fine-tuning. RLHF learns a reward model from human rankings, DPO skips the reward model, and RL with verifiable rewards replaces human judgment with automatic checks.
+%% Source: 03_Large_Language_Models.md (line 1415)
+flowchart TB
+    subgraph R["RLHF"]
+        direction LR
+        R1["SFT model"] --> R2["Sample answers;<br/>humans rank them"]
+        R2 --> R3["Reward model<br/>(Bradley–Terry)"]
+        R3 --> R4["PPO: maximize reward<br/>minus β · KL to SFT model"]
+    end
+    subgraph D["DPO"]
+        direction LR
+        D1["SFT model"] --> D2["Preference pairs<br/>(chosen, rejected)"]
+        D2 --> D3["DPO loss applied<br/>directly to the policy"]
+    end
+    subgraph V["RL with verifiable rewards"]
+        direction LR
+        V1["SFT or base model"] --> V2["Sample a group of<br/>answers per prompt"]
+        V2 --> V3["Verifier scores them<br/>(tests, exact answers)"]
+        V3 --> V4["GRPO update with<br/>group-relative advantages"]
+    end
+    R ~~~ D ~~~ V

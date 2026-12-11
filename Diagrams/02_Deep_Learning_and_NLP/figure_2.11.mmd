@@ -1,0 +1,15 @@
+%% Figure 2.11 — Where each scheme injects position: into the input once, into queries and keys in every layer, or directly into the attention scores.
+%% Source: 02_Deep_Learning_and_NLP.md (line 1768)
+flowchart TB
+    subgraph ADD["Added to the input embeddings"]
+        S1["Sinusoidal<br/>(original transformer)"]
+        S2["Learned absolute<br/>(BERT, GPT-2)"]
+    end
+    subgraph ROT["Rotates Q and K in each layer"]
+        R1["Rotary, RoPE<br/>(Llama, Mistral, Qwen, ...)"]
+    end
+    subgraph BIAS["Added to the attention scores"]
+        B1["ALiBi<br/>(BLOOM, MPT)"]
+        B2["Relative position buckets<br/>(T5)"]
+    end
+    ADD ~~~ ROT ~~~ BIAS

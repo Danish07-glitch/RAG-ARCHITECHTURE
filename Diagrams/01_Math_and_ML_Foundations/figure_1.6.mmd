@@ -1,0 +1,13 @@
+%% Figure 1.6 — The training loop. Fine-tuning an LLM in Chapter 8 follows exactly this structure, just with a larger model and a library managing the details.
+%% Source: 01_Math_and_ML_Foundations.md (line 1098)
+flowchart TD
+    A["Sample a mini-batch<br/>(inputs, targets)"] --> B["Forward pass<br/>compute predictions"]
+    B --> C["Compute loss<br/>e.g. cross-entropy"]
+    C --> D["Backward pass<br/>gradients via chain rule"]
+    D --> E["Optimizer step<br/>update weights"]
+    E --> F{"Evaluation<br/>interval?"}
+    F -- "no" --> A
+    F -- "yes" --> G["Evaluate on validation set<br/>log metrics, checkpoint best model"]
+    G --> H{"Converged or<br/>budget spent?"}
+    H -- "no" --> A
+    H -- "yes" --> I["Restore best checkpoint<br/>final test evaluation"]

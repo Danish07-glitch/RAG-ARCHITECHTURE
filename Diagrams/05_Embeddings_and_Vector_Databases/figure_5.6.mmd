@@ -1,0 +1,12 @@
+%% Figure 5.6 — Parent–child ("small-to-big") retrieval. Small chunks give precise matching; their parent sections give the LLM enough context to answer.
+%% Source: 05_Embeddings_and_Vector_Databases.md (line 1816)
+flowchart TB
+    subgraph I["At indexing time"]
+        direction LR
+        D["Document"] --> P["Split into parent<br/>sections; store<br/>them by id"] --> C["Split each parent<br/>into small children;<br/>embed only these"]
+    end
+    subgraph Q["At query time"]
+        direction LR
+        Q1["Search the<br/>child vectors"] --> Q2["Map the best children<br/>to their parents;<br/>drop duplicates"] --> Q3["Send the parent<br/>sections to<br/>the LLM"]
+    end
+    I --> Q

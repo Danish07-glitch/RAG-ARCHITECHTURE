@@ -1,0 +1,6 @@
+%% Figure 6.13 — Two-hop retrieval: the second search is conditioned on what the first one found.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 4263)
+flowchart LR
+    Q["Question"] --> H1["Hop 1: search<br/>with the question"]
+    H1 --> H2["Hop 2: search with the question<br/>plus each hop-1 passage,<br/>or with a model-written query"]
+    H2 --> G["Generator reads<br/>both hops' passages"]

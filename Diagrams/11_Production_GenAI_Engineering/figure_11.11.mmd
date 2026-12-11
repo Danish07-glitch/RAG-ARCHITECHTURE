@@ -1,0 +1,10 @@
+%% Figure 11.11 — The degradation ladder: each step down is decided automatically and made visible to the client.
+%% Source: 11_Production_GenAI_Engineering.md (line 4814)
+flowchart TD
+    F["Full answer: primary model,<br/>full context, reranking, tools"]
+    F -->|"primary down"| S["Fallback model or route<br/>(§11.12)"]
+    F -->|"over budget or overloaded"| R["Reduced: shorter context,<br/>no reranker, no tools"]
+    S -->|"no model available"| C["Cached answer,<br/>labelled as such"]
+    R -->|"no model available"| C
+    C -->|"no cached answer"| D["Search results<br/>without generation"]
+    D -->|"search down too"| M["Static message: unavailable,<br/>how to reach support, request ID"]

@@ -1,0 +1,14 @@
+%% Figure 5.4 — A hybrid retrieval pipeline. Two cheap retrievers maximize recall; fusion merges their rankings; an expensive reranker orders the short list.
+%% Source: 05_Embeddings_and_Vector_Databases.md (line 1182)
+flowchart TB
+    Q["Query"] --> R1
+    subgraph R1["Retrieve in parallel"]
+        direction TB
+        C["Embed the query;<br/>vector index:<br/>top 100"]
+        D["Analyze the query;<br/>inverted index:<br/>top 100"]
+    end
+    subgraph R2["Combine and refine"]
+        direction LR
+        F["Fuse the two<br/>rankings (RRF)"] --> G["Cross-encoder<br/>reranks the top 20"] --> H["Top k chunks<br/>to the LLM"]
+    end
+    R1 --> R2

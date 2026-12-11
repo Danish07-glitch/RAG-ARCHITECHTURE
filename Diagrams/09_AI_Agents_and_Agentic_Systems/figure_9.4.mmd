@@ -1,0 +1,11 @@
+%% Figure 9.4 — The agent loop. The model proposes; the runtime executes, records and enforces the budget. A reply without tool calls ends the loop.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 1060)
+flowchart TB
+    START["Messages: system + user request"] --> CALL["Call the model<br/>with the tool schemas"]
+    CALL --> Q("Tool calls<br/>in the reply?")
+    Q -- "no" --> ANS["Final answer:<br/>stop"]
+    Q -- "yes" --> EXEC["Run each call;<br/>errors become results"]
+    EXEC --> APPEND["Append the assistant turn<br/>and one tool result per call"]
+    APPEND --> B("Budget<br/>left?")
+    B -- "yes" --> CALL
+    B -- "no" --> STOP["Stop: budget exhausted<br/>(report, escalate or answer partially)"]

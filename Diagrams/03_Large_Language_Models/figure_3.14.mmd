@@ -1,0 +1,9 @@
+%% Figure 3.14 — A first-pass decision between proprietary and open-weight models. Real systems often end up with several models, routed by task.
+%% Source: 03_Large_Language_Models.md (line 3029)
+flowchart TB
+    A("Must data stay on<br/>your infrastructure?") -- "yes" --> S["Self-host open weights,<br/>or a provider's private<br/>deployment in your cloud"]
+    A -- "no" --> B("Does the task need<br/>frontier-level quality?")
+    B -- "yes" --> P["Proprietary API<br/>(frontier model)"]
+    B -- "no" --> C("Steady high volume<br/>and an ops team?")
+    C -- "yes" --> D["Self-host or dedicated<br/>open-weight deployment"]
+    C -- "no" --> M["Per-token endpoint:<br/>a small proprietary model or<br/>a hosted open-weight model"]

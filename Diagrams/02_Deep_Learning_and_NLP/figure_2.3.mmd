@@ -1,0 +1,9 @@
+%% Figure 2.3 — The BPE training loop. The output is an ordered list of merge rules; the vocabulary is the 256 bytes plus one new token per merge.
+%% Source: 02_Deep_Learning_and_NLP.md (line 318)
+flowchart TB
+    A["Training text → UTF-8 bytes<br/>vocabulary = 256 byte values"] --> B["Count every adjacent pair<br/>of tokens in the corpus"]
+    B --> C["Pick the most frequent pair<br/>for example ('t', 'h')"]
+    C --> D["Create a new token 'th',<br/>record the merge rule,<br/>replace every occurrence"]
+    D --> E{"Vocabulary at<br/>target size?"}
+    E -- "no" --> B
+    E -- "yes" --> F["Save the ordered merge list.<br/>Encoding replays merges<br/>in the order they were learned"]

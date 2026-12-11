@@ -1,0 +1,11 @@
+%% Figure 5.11 — A first-pass decision guide: rounded boxes are questions, square boxes recommendations. It narrows the field; a benchmark on your own data and queries makes the decision.
+%% Source: 05_Embeddings_and_Vector_Databases.md (line 3265)
+flowchart TB
+    A("Data already in PostgreSQL,<br/>and the index fits in<br/>one server's RAM?") -->|yes| B["pgvector"]
+    A -->|no| C("No operations<br/>at all?")
+    C -->|yes| D["A managed service:<br/>Pinecone, or Qdrant,<br/>Weaviate or Zilliz Cloud"]
+    C -->|no| E("Heavy filtering,<br/>hybrid search or<br/>many tenants?")
+    E -->|yes| F["Qdrant or Weaviate,<br/>self-hosted"]
+    E -->|no| G("Prototype, tests<br/>or one process?")
+    G -->|yes| H["Chroma, or FAISS<br/>inside the service"]
+    G -->|no| I["Benchmark two<br/>candidates on<br/>your own data"]

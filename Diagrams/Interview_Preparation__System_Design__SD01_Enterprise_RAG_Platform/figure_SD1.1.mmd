@@ -1,0 +1,16 @@
+%% Figure SD1.1 — Baseline: an asynchronous ingestion pipeline that carries access lists to every chunk, and a query path that filters by permission before ranking, reranks, generates with citations and checks them before the answer is shown.
+%% Source: Interview_Preparation/System_Design/SD01_Enterprise_RAG_Platform.md (line 64)
+flowchart LR
+    subgraph ING["Ingestion (asynchronous)"]
+        S["Sources<br/>wiki, drives, KB"] --> C["Connectors<br/>changes + access lists"]
+        C --> Q["Queue"] --> P["Parse, normalize,<br/>deduplicate"]
+        P --> K["Chunk by structure,<br/>enrich metadata"] --> E["Embed"]
+    end
+    E --> IX[("Index: vectors, keywords,<br/>access lists per chunk")]
+    U["Employee"] --> GW["Gateway<br/>SSO, rate limits"] --> API["Assistant API"]
+    API --> RW["Rewrite follow-up<br/>into a full question"]
+    RW --> R["Hybrid retrieval,<br/>filtered by permission"]
+    R --> IX
+    R --> RR["Rerank,<br/>keep top 6"] --> G["LLM: grounded answer<br/>with citations, streamed"]
+    G --> V["Check citations,<br/>abstain if unsupported"] --> U
+    API -.-> T[("Traces, usage,<br/>feedback")]

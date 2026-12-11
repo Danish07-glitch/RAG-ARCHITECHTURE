@@ -1,0 +1,11 @@
+%% Figure 11.6 — A background job: the API answers 202 at once; workers call the model and perform side effects with an idempotency key.
+%% Source: 11_Production_GenAI_Engineering.md (line 2088)
+flowchart LR
+    Q[("Queue<br/>Redis Streams, SQS,<br/>RabbitMQ, Celery")]
+    A["API: POST /v1/summaries<br/>202 + job id"] --> Q
+    Q --> W1["Worker 1"]
+    Q --> W2["Worker 2"]
+    W1 --> M["Model provider"]
+    W1 --> E["Side effect<br/>(email with an<br/>idempotency key)"]
+    W1 --> S[("Job status<br/>Postgres / Redis")]
+    A -. "GET /v1/jobs/{id}" .-> S

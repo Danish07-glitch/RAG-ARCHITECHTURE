@@ -1,0 +1,8 @@
+%% Figure P1.2 — Production deployment. The API is stateless once chunks live in Postgres, so it scales by adding replicas; the model server scales separately.
+%% Source: Projects/P1_Document_QA_RAG.md (line 824)
+flowchart LR
+    U["Clients"] --> P["Reverse proxy<br/>TLS, request limits"]
+    P --> A["docqa API<br/>(container, N replicas)"]
+    A --> PG[("Postgres +<br/>pgvector")]
+    A --> M["Model server<br/>(llama.cpp / vLLM)<br/>or hosted API"]
+    A -.-> L["Logs and metrics"]

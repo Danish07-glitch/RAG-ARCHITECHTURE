@@ -1,0 +1,14 @@
+%% Figure 5.1 — Contrastive training with in-batch negatives. Every other document in the batch is a negative for each query, so larger batches provide more negatives at no labeling cost.
+%% Source: 05_Embeddings_and_Vector_Databases.md (line 120)
+flowchart TB
+    subgraph R1["Encode with shared weights"]
+        direction LR
+        Q["N queries"] --> E["Encoder, pooling,<br/>normalization"]
+        D["N matching<br/>documents"] --> E
+    end
+    subgraph R2["Score and learn"]
+        direction LR
+        S["N x N cosine matrix:<br/>diagonal = positives,<br/>the rest = negatives"] --> L["Cross-entropy on each<br/>row, logits scaled<br/>by 1 / temperature"]
+        L --> G["Gradient pulls each query<br/>to its document, pushes it<br/>from the others"]
+    end
+    R1 --> R2

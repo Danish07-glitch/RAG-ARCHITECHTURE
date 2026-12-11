@@ -1,0 +1,11 @@
+%% Figure 8.3 — Data parallelism replicates the model and averages gradients; fully sharded data parallelism splits every layer's weights, gradients and optimizer state, and gathers each layer only while it computes.
+%% Source: 08_Fine_Tuning_and_Customization.md (line 664)
+flowchart TB
+    subgraph DDP["DDP: replicate"]
+        direction LR
+        D0["Device 0<br/>all weights, all grads,<br/>all optimizer state"] <-->|"all-reduce<br/>gradients"| D1["Device 1<br/>all weights, all grads,<br/>all optimizer state"]
+    end
+    subgraph FSDP["FSDP / ZeRO-3: shard"]
+        direction LR
+        F0["Device 0<br/>half of each layer's weights,<br/>grads and optimizer state"] <-->|"all-gather weights,<br/>reduce-scatter grads"| F1["Device 1<br/>the other half"]
+    end

@@ -1,0 +1,11 @@
+%% Figure SD10.1 — A router behind the gateway sends each feature's requests to the cheapest route that its evaluation supports, with cascades for uncertain cases and a lane for work that can wait.
+%% Source: Interview_Preparation/System_Design/SD10_Cost_Efficient_Inference_Service.md (line 66)
+flowchart LR
+    F["Features"] --> GW["Gateway<br/>(auth, limits, ledger)"]
+    GW --> R["Router<br/>(policy per feature,<br/>cascades, data rules)"]
+    R --> HL["Hosted<br/>large model"]
+    R --> HS["Hosted<br/>small model"]
+    R --> SP["Self-hosted pool<br/>base model + adapters<br/>(continuous batching)"]
+    R --> BQ["Batch lane<br/>(provider batch APIs,<br/>idle self-hosted GPUs)"]
+    R -.-> AC[("Answer cache<br/>(opt-in)")]
+    GW -.-> LG[("Cost ledger and<br/>quality per route")]

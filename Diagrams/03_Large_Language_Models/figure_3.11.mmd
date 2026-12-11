@@ -1,0 +1,7 @@
+%% Figure 3.11 — Choosing a quantization path by deployment target. In every branch, evaluate the quantized model on your own task before shipping it.
+%% Source: 03_Large_Language_Models.md (line 2243)
+flowchart TB
+    H{"Where will the<br/>model run?"} -- "NVIDIA datacenter GPU<br/>(Hopper, Ada, Blackwell)" --> F["FP8 weights + FP8 KV cache;<br/>INT4 AWQ/GPTQ or FP4<br/>when memory is tight"]
+    H -- "Older or consumer<br/>NVIDIA GPU" --> G["INT4 AWQ or GPTQ<br/>with vLLM, or GGUF"]
+    H -- "CPU, Apple silicon,<br/>laptop" --> L["GGUF Q4_K_M to Q8_0<br/>with llama.cpp or Ollama;<br/>MLX on Apple silicon"]
+    H -- "Fine-tuning on<br/>one GPU" --> Q["NF4 base + LoRA<br/>(QLoRA, bitsandbytes)"]

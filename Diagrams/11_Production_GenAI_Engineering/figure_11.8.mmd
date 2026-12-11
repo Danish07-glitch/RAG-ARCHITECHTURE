@@ -1,0 +1,14 @@
+%% Figure 11.8 — An idempotency key turns a retried POST into the original response instead of new work.
+%% Source: 11_Production_GenAI_Engineering.md (line 3085)
+sequenceDiagram
+    participant C as Client
+    participant S as Service
+    participant R as Redis
+    C->>S: POST /v1/jobs (Idempotency-Key: k1)
+    S->>R: SET idem:tenant:k1 "running" NX EX 86400
+    R-->>S: OK (first time)
+    S-->>C: 202 job j7
+    C->>S: retry: POST /v1/jobs (Idempotency-Key: k1)
+    S->>R: SET idem:tenant:k1 ... NX
+    R-->>S: exists: job j7
+    S-->>C: 202 job j7 (same response, no new work)

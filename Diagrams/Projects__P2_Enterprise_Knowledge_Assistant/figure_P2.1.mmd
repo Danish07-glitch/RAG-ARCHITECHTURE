@@ -1,0 +1,14 @@
+%% Figure P2.1 — Every path starts from the principal that the API key resolves to. Writes derive point ids from the tenant, so tenants cannot overwrite each other; reads carry the tenant and group conditions into both searches, and keyword statistics come from the tenant's own chunks.
+%% Source: Projects/P2_Enterprise_Knowledge_Assistant.md (line 104)
+flowchart TB
+    K["API key"] --> P["Principal:<br/>tenant, groups, editor"]
+    P --> U["Upsert: chunk, embed,<br/>BM25 weights; ids from<br/>tenant + document + chunk"]
+    U --> Q[("Qdrant collection:<br/>dense + sparse vectors,<br/>tenant index")]
+    P --> S["Scope: tenant + groups<br/>+ whitelisted filters"]
+    Q --> S
+    S --> D["Dense search<br/>(cosine)"]
+    S --> B["BM25 search<br/>(IDF from the tenant)"]
+    D --> F["Reciprocal rank fusion"]
+    B --> F
+    F --> R["Rerank the top 20<br/>(if the ablation says so)"]
+    R --> A["P1's grounded answer:<br/>threshold, citations"]

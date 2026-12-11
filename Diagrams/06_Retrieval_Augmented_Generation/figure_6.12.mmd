@@ -1,0 +1,9 @@
+%% Figure 6.12 — A summary tree in the style of RAPTOR. Every node is indexed; retrieval searches all levels at once.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 4069)
+flowchart BT
+    C1["Chunk"] --> S1["Summary of<br/>cluster A"]
+    C2["Chunk"] --> S1
+    C3["Chunk"] --> S2["Summary of<br/>cluster B"]
+    C4["Chunk"] --> S2
+    S1 --> R["Summary of<br/>the corpus"]
+    S2 --> R

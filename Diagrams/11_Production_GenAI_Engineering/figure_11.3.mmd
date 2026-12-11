@@ -1,0 +1,11 @@
+%% Figure 11.3 — The request path of the chapter's service, and the status each layer can return.
+%% Source: 11_Production_GenAI_Engineering.md (line 488)
+flowchart TB
+    S["Load shedding: replica full?<br/>503 (§11.13)"] --> A
+    A["Middleware: request ID<br/>(header or new)"] --> B["Dependency: authenticate<br/>401 / 403"]
+    B --> C["Validation: ChatRequest<br/>422 problem+json"]
+    C --> D["prepare(): clean input, system prompt,<br/>reserve tokens (429), cache key"]
+    D --> E{"cache hit?"}
+    E -- yes --> F["cached reply,<br/>reservation returned"]
+    E -- no --> G["ResilientLLM: timeouts, retries,<br/>breakers, fallback (503 / 502)"]
+    G --> H["record usage and cost on the span;<br/>settle tokens; cache if complete"]

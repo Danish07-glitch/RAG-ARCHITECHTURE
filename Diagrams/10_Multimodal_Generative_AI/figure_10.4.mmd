@@ -1,0 +1,9 @@
+%% Figure 10.4 — Extraction from images is a pipeline, not a call. The schema fixes the format; validation catches values that are well-formed but wrong.
+%% Source: 10_Multimodal_Generative_AI.md (line 767)
+flowchart LR
+    U["Upload<br/>image or PDF"] --> PRE["Preprocess<br/>rotate, crop,<br/>resize, split pages"]
+    PRE --> M["Model call<br/>image + instructions<br/>+ output schema"]
+    M --> V{"Validate<br/>types, totals,<br/>dates, IDs"}
+    V -->|"passes"| S["Store<br/>with the model's<br/>output and version"]
+    V -->|"fails"| R["Retry once with<br/>the error, then<br/>human review"]
+    R --> S

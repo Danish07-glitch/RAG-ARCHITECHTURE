@@ -1,0 +1,13 @@
+%% Figure 13.2 — Capstone milestones. Every milestone ends with a deployed system and new evidence, never with code that is "almost done".
+%% Source: 13_Capstone_and_Career_Launch.md (line 378)
+flowchart TB
+    subgraph B1["Build the core"]
+        direction LR
+        M0["M0<br/>Walking skeleton"] --> M1["M1<br/>First slice"] --> M2["M2<br/>Evaluation gate"]
+    end
+    subgraph B2["Make it safe, then ship"]
+        direction LR
+        M3["M3<br/>Security"] --> M4["M4<br/>Hardening"] --> M5["M5<br/>Ship and document"]
+        M5 --> M6["M6<br/>Deep area and<br/>retrospective"]
+    end
+    B1 --> B2

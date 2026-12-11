@@ -1,0 +1,14 @@
+%% Figure SD3.1 — A durable orchestrator runs each workflow's steps on workers; every model call goes through the gateway and every tool call through a policy check, which may route it to a person.
+%% Source: Interview_Preparation/System_Design/SD03_Multi_Agent_Workflow_Platform.md (line 57)
+flowchart TB
+    T["Trigger<br/>API, schedule, event"] --> O["Orchestrator<br/>durable execution"]
+    O <--> ST[("Run state and<br/>checkpoints")]
+    O --> W["Workers<br/>run steps"]
+    W --> MG["Model gateway<br/>routing, caching, budgets"]
+    W --> PE["Policy check<br/>permissions, approvals"]
+    PE --> TR["Tool registry<br/>schemas, idempotency"]
+    TR --> SYS["Internal APIs,<br/>warehouse, email"]
+    PE -- "needs approval" --> AP["Approval inbox"]
+    AP -- "approve, edit, reject" --> O
+    W --> AU[("Audit log<br/>and traces")]
+    EV["Evaluation harness<br/>fake tools, task suites"] -.-> O

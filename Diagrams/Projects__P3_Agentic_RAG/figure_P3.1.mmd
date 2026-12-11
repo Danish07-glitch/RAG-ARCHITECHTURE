@@ -1,0 +1,12 @@
+%% Figure P3.1 — The model decides what to search and when to answer; code decides whether a search may run, which passages it shows, and whether the answer may be shown.
+%% Source: Projects/P3_Agentic_RAG.md (line 88)
+flowchart TB
+    Q["Question +<br/>reader's groups"] --> M["Model: search<br/>or answer?"]
+    M -->|"search(query)"| C{"Rules in code:<br/>budget left?<br/>a new query?"}
+    C -->|"yes"| R["P1 retrieval, filtered<br/>by groups; only passages<br/>not shown before"]
+    C -->|"no"| N["A message saying why<br/>the search was refused"]
+    R --> M
+    N --> M
+    M -->|"answer"| V{"Citations point to<br/>passages shown?"}
+    V -->|"yes"| A["Answer +<br/>cited passages"]
+    V -->|"no"| X["I don't know."]

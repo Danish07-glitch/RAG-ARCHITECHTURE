@@ -1,0 +1,20 @@
+%% Figure 0.2 — The 26 weeks in three phases. Projects run inside the phases; the capstone (P8) starts in week 21.
+%% Source: 00_Course_Roadmap.md (line 16)
+flowchart LR
+    subgraph F["Foundations · weeks 1–8"]
+        direction TB
+        W1["Math & ML · 1–2"] --> W3["Deep learning & NLP · 3–4"]
+        W3 --> W5["LLMs · 5–6"] --> W7["Prompting · 7"] --> W8["Embeddings · 8"]
+    end
+    subgraph B["Building · weeks 9–21"]
+        direction TB
+        W9["RAG + P1 · 9–11"] --> W12["Frameworks · 12"] --> W13["P2 · 13"]
+        W13 --> W14["Fine-tuning · 14–15"] --> W16["P5 · 16"]
+        W16 --> W17["Agents + P3 · 17–19"] --> W20["Multimodal · 20–21"]
+    end
+    subgraph P["Production · weeks 22–26"]
+        direction TB
+        W22["Production + P7 · 22–23"] --> W24["LLMOps + P8 · 24–25"]
+        W24 --> W26["Capstone & career · 26"]
+    end
+    F ~~~ B ~~~ P

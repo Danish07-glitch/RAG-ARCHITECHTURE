@@ -1,0 +1,21 @@
+%% Figure 9.12 — Three common topologies. A supervisor delegates and combines; hand-offs pass the whole conversation to the agent that owns the next part; a critic loop pairs a producer with an evaluator.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 3098)
+flowchart TB
+    subgraph SUP["Supervisor and workers"]
+        direction LR
+        S["Supervisor"] --> W1["Worker"]
+        S --> W2["Worker"]
+        W1 --> S
+        W2 --> S
+    end
+    subgraph HAND["Hand-offs"]
+        direction LR
+        H1["Triage agent"] -- "transfer" --> H2["Billing agent"]
+        H2 -- "transfer" --> H3["Returns agent"]
+    end
+    subgraph PIPE["Pipeline and critic"]
+        direction LR
+        P1["Writer"] --> P2["Critic"]
+        P2 -- "revise" --> P1
+    end
+    SUP ~~~ HAND ~~~ PIPE

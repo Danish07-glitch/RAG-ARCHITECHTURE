@@ -1,0 +1,11 @@
+%% Figure 12.2 — A staged release: each stage sees more real traffic, and each has a way back.
+%% Source: 12_LLMOps_Evaluation_and_Deployment.md (line 368)
+flowchart TB
+    T["Unit tests with fake models<br/>control flow, parsing, errors"] --> O["Offline evaluation<br/>golden set, paired gate"]
+    O --> SH["Shadow<br/>candidate runs on copies of live<br/>requests; users see production"]
+    SH --> CA["Canary<br/>1–5% of users see the candidate;<br/>automatic rollback on guardrails"]
+    CA --> AB["A/B test or gradual rollout<br/>randomized by user; primary<br/>and guardrail metrics"]
+    AB --> F["Full release<br/>continuous monitoring (§12.17)"]
+    SH -. "worse" .-> X["Stop: back to build"]
+    CA -. "guardrail breached" .-> X
+    AB -. "no improvement / harm" .-> X

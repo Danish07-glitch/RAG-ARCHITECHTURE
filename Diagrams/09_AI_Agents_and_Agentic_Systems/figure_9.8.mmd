@@ -1,0 +1,21 @@
+%% Figure 9.8 — Kinds of memory. Only working memory, the context window of the current call, reaches the model; every other kind must be selected and copied into it, by code or by a tool the model calls. Writing new long-term memories is a separate step, after the turn.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 2183)
+flowchart LR
+    subgraph LONG["Long-term"]
+        SEM["Semantic: facts<br/>(wears size 43)"]
+        EPI["Episodic: past events<br/>(refund in March)"]
+        PRO["Procedural: how to act<br/>(instructions, rules)"]
+    end
+    subgraph SHORT["Short-term"]
+        H["This conversation:<br/>full message history"]
+    end
+    subgraph CTX["Working memory"]
+        SYS["Instructions"]
+        REC["Recent turns"]
+        INJ["Recalled memories"]
+        TOOL["Tool results"]
+    end
+    H -- "window, summary<br/>or retrieval" --> REC
+    SEM -- "retrieved" --> INJ
+    EPI -- "retrieved" --> INJ
+    PRO -- "loaded" --> SYS

@@ -1,0 +1,13 @@
+%% Figure 11.13 — Rotating a secret without downtime: both secrets stay valid until the old one is no longer used.
+%% Source: 11_Production_GenAI_Engineering.md (line 5634)
+sequenceDiagram
+    participant V as Secret manager
+    participant S as Service replicas
+    participant P as Provider
+    Note over V,P: Old key active
+    P->>V: New key created, stored as a new version
+    V->>S: New version available
+    S->>S: Rolling restart (or reload) picks up the new key
+    S->>P: All traffic on the new key
+    Note over V,P: Watch the old key's usage drop to zero
+    P->>P: Revoke the old key

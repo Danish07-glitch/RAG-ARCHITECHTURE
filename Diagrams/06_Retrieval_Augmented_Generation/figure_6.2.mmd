@@ -1,0 +1,17 @@
+%% Figure 6.2 — The indexing pipeline writes the index; the query pipeline reads it.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 351)
+flowchart TB
+    subgraph indexing["Indexing pipeline (offline)"]
+        direction LR
+        S["Sources<br/>files, wikis, tickets, DBs"] --> PA["Parse and<br/>normalize"] --> CH["Chunk and<br/>enrich"] --> EM["Embed"]
+    end
+    subgraph store["Index"]
+        direction LR
+        V["Vector index<br/>+ keyword index<br/>+ metadata"]
+    end
+    subgraph query["Query pipeline (online)"]
+        direction LR
+        Q["Question<br/>+ user context"] --> QT["Rewrite<br/>and route"] --> RT["Retrieve<br/>filter, fuse"] --> RR["Rerank<br/>and assemble"] --> G["Generate<br/>with citations"] --> CK["Check<br/>and log"]
+    end
+    indexing --> store
+    store --> query

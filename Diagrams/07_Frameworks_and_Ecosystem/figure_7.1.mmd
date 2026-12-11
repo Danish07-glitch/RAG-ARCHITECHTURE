@@ -1,0 +1,27 @@
+%% Figure 7.1 — The layers of the GenAI Python ecosystem. Each layer is optional except the wire format at the bottom: every request ends up as an HTTP call to a model server or a function call into a local model.
+%% Source: 07_Frameworks_and_Ecosystem.md (line 152)
+flowchart TB
+    subgraph APP["Your application"]
+        direction LR
+        A1["API, auth, data,<br/>business rules"]
+    end
+    subgraph FW["Frameworks (optional)"]
+        direction LR
+        F1["LangChain"] ~~~ F2["LangGraph"] ~~~ F3["LlamaIndex"] ~~~ F4["Haystack"] ~~~ F5["Pydantic AI"]
+    end
+    subgraph AB["Abstraction layer (optional)"]
+        direction LR
+        B1["LiteLLM"] ~~~ B2["your own<br/>provider layer"]
+    end
+    subgraph SDK["Provider SDKs and wire formats"]
+        direction LR
+        S1["OpenAI SDK<br/>(Chat Completions,<br/>Responses)"] ~~~ S2["Anthropic SDK<br/>(Messages)"] ~~~ S3["OpenAI-compatible<br/>servers: vLLM,<br/>Ollama, llama.cpp"]
+    end
+    subgraph HF["Model libraries (local models)"]
+        direction LR
+        H1["Transformers"] ~~~ H2["Datasets"] ~~~ H3["Sentence<br/>Transformers"]
+    end
+    APP --> FW
+    FW --> AB
+    AB --> SDK
+    SDK --> HF

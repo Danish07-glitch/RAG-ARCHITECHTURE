@@ -1,0 +1,7 @@
+%% Figure 8.2 — The training stages behind an instruction-tuned model. Each stage starts from the weights of the previous one; yours is the last and by far the smallest.
+%% Source: 08_Fine_Tuning_and_Customization.md (line 262)
+flowchart LR
+    PT["Pretraining<br/>next-token prediction<br/>on trillions of tokens"] --> MT["Mid-training<br/>curated, long-context,<br/>code and math data"]
+    MT --> SFT["Supervised fine-tuning<br/>instructions and replies,<br/>chat template"]
+    SFT --> PO["Preference optimization<br/>and RL: RLHF, DPO,<br/>GRPO on verifiable tasks"]
+    PO --> YOU["Your fine-tune<br/>a task, a format,<br/>a style, a domain"]

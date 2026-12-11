@@ -1,0 +1,12 @@
+%% Figure SD7.1 — A staged pipeline. A queue sits between stages, and a state table records each stage's result per document and version, so retries and re-processing are safe; review corrections become the evaluation set.
+%% Source: Interview_Preparation/System_Design/SD07_Document_Processing_System.md (line 60)
+flowchart TD
+    IN["Email, portal, scanners, API"] --> RAW[("Object store:<br/>originals by content hash")]
+    RAW --> SP["Split bundles and classify"]
+    SP --> RD["Read pages<br/>text layer / OCR / VLM"]
+    RD --> EX["Extract to schema<br/>(small model first)"]
+    EX --> VA{"Validate"}
+    VA -->|"passes"| OUT["Export to claims system"]
+    VA -->|"fails or uncertain"| RV["Review UI<br/>with highlights"]
+    RV --> OUT
+    RV -.->|"corrections"| LB[("Labeled set")]

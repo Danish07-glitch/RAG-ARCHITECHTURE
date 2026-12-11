@@ -1,0 +1,12 @@
+%% Figure 9.5 — A ReAct trajectory. Thoughts are text the model writes for itself; actions are tool calls; observations are tool results written into the context by the runtime.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 1396)
+sequenceDiagram
+    participant U as Customer
+    participant M as Model
+    participant T as Tools
+    U->>M: Is the Rain Jacket in stock?
+    Note over M: Thought: I need the stock level.
+    M->>T: Action: check_stock {"product": "Rain Jacket"}
+    T-->>M: Observation: {"stock": 11, "price": 129.0}
+    Note over M: Thought: I can answer now.
+    M->>U: Final Answer: Yes, we have 11 in stock at $129.

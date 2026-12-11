@@ -1,0 +1,13 @@
+%% Figure 2.7 — Scaled dot-product attention. The $T \times T$ score matrix is where the quadratic cost lives.
+%% Source: 02_Deep_Learning_and_NLP.md (line 1196)
+flowchart TB
+    X["Token vectors X<br/>(T × d_model)"] --> PQ["Q = X W_Q<br/>(T × d_k)"]
+    X --> PK["K = X W_K<br/>(T × d_k)"]
+    X --> PV["V = X W_V<br/>(T × d_v)"]
+    PQ --> MM1["Scores = Q Kᵀ<br/>(T × T)"]
+    PK --> MM1
+    MM1 --> SC["Scale by 1/√d_k"]
+    SC --> MK["Add mask M<br/>(−∞ on future positions)"]
+    MK --> SM["Softmax along each row<br/>(T × T weights, rows sum to 1)"]
+    SM --> MM2["Output = weights × V<br/>(T × d_v)"]
+    PV --> MM2

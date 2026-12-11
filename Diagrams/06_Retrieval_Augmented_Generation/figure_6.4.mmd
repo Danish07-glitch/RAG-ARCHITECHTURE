@@ -1,0 +1,18 @@
+%% Figure 6.4 — An ingestion pipeline: change detection feeds a queue of per-document tasks that end in idempotent writes to the index.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 784)
+flowchart TB
+    subgraph sources["Sources and change detection"]
+        direction LR
+        SRC["SharePoint, Confluence,<br/>S3, databases, tickets"] --> CD["Change detection<br/>webhooks, polling, CDC"]
+    end
+    subgraph work["Per-document workers"]
+        direction LR
+        QU["Queue"] --> PR["Parse"] --> NO["Normalize<br/>and dedup"] --> CK["Chunk<br/>and enrich"] --> EB["Embed<br/>(cached by hash)"]
+    end
+    subgraph sink["State and index"]
+        direction LR
+        ST["Document registry<br/>source id, version, hashes, ACL"] --- IX["Index<br/>upsert and delete by id"]
+        DLQ["Dead-letter queue<br/>documents that failed"]
+    end
+    sources --> work
+    work --> sink

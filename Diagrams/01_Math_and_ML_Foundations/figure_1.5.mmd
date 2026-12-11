@@ -1,0 +1,9 @@
+%% Figure 1.5 — A two-layer MLP classifier with the tensor shape at every stage.
+%% Source: 01_Math_and_ML_Foundations.md (line 986)
+flowchart LR
+    IN["Input x<br/>(B, 10)"] --> L1["Linear W1: 10→32<br/>+ GELU"]
+    L1 --> H["Hidden h<br/>(B, 32)"]
+    H --> L2["Linear W2: 32→3"]
+    L2 --> LOG["Logits<br/>(B, 3)"]
+    LOG --> SM["Softmax"]
+    SM --> P["Class probabilities<br/>(B, 3), rows sum to 1"]

@@ -1,0 +1,13 @@
+%% Figure 4.8 — Layers of defense against prompt injection. The prompt layer reduces the attack rate; the architecture and action layers limit what a successful attack can do.
+%% Source: 04_Prompt_Engineering.md (line 2195)
+flowchart TB
+    subgraph R1["Before the model"]
+        direction LR
+        A["Input<br/>strip control tokens<br/>and invisible Unicode;<br/>injection classifiers"] --> B["Prompt<br/>roles, delimiters,<br/>spotlighting"]
+    end
+    subgraph R2["Around the model"]
+        direction LR
+        C["Architecture<br/>least privilege;<br/>no lethal trifecta;<br/>isolate untrusted data"] --> D["Actions and output<br/>validate arguments,<br/>human approval,<br/>URL allowlists"]
+        D --> E["Operations<br/>logging, alerts,<br/>regular red-teaming"]
+    end
+    R1 --> R2

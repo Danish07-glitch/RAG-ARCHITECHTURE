@@ -1,0 +1,9 @@
+%% Figure 10.9 — The classic TTS pipeline. End-to-end models such as VITS replace the acoustic model and the vocoder with one network; text normalization is still needed before either.
+%% Source: 10_Multimodal_Generative_AI.md (line 1995)
+flowchart LR
+    T["Text<br/>'Gate 17 at 9:45'"] --> N["Text normalization<br/>'gate seventeen at<br/>nine forty-five'"]
+    N --> G["Phonemes or characters<br/>(optional grapheme-<br/>to-phoneme step)"]
+    G --> A["Acoustic model<br/>text → mel spectrogram<br/>(durations, pitch)"]
+    A --> V["Vocoder<br/>spectrogram → waveform"]
+    V --> W["Audio"]
+    G -. "end-to-end models<br/>(VITS) do both" .-> W

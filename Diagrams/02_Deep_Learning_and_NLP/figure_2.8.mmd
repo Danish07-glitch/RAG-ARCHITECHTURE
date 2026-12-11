@@ -1,0 +1,10 @@
+%% Figure 2.8 — Multi-head attention as tensor reshapes. No data is copied until the final `contiguous()`; the heads are just a different view of the same projection.
+%% Source: 02_Deep_Learning_and_NLP.md (line 1444)
+flowchart LR
+    A["x<br/>(B, T, C)"] --> B["Fused QKV projection<br/>(B, T, 3C) → split"]
+    B --> C["view into heads<br/>(B, T, h, C/h)"]
+    C --> D["transpose<br/>(B, h, T, C/h)"]
+    D --> E["scores per head<br/>(B, h, T, T)"]
+    E --> F["softmax · V<br/>(B, h, T, C/h)"]
+    F --> G["transpose + view<br/>(B, T, C)"]
+    G --> H["output projection W_O<br/>(B, T, C)"]

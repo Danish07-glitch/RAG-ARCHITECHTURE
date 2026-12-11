@@ -1,0 +1,10 @@
+%% Figure 10.1 — The ViT input pipeline. Patches play the role of words: a projection turns each into a vector, and position embeddings tell the encoder where it came from.
+%% Source: 10_Multimodal_Generative_AI.md (line 191)
+flowchart LR
+    I["Image<br/>224 × 224 × 3"] --> P["Cut into patches<br/>14 × 14 grid of 16 × 16 px"]
+    P --> F["Flatten each patch<br/>16·16·3 = 768 numbers"]
+    F --> L["Linear projection<br/>same matrix for every patch"]
+    L --> C["Prepend a class token<br/>197 tokens"]
+    C --> E["Add position embeddings<br/>one learned vector per position"]
+    E --> T["Transformer encoder<br/>self-attention over all patches"]
+    T --> O["Output<br/>one vector per patch,<br/>plus the class vector"]

@@ -1,0 +1,7 @@
+%% Figure 11.5 — Choosing between server-sent events and WebSockets.
+%% Source: 11_Production_GenAI_Engineering.md (line 1825)
+flowchart LR
+    Q{"Does the client send<br/>while the server streams?"}
+    Q -- no --> S["SSE over HTTP<br/>chat, completions, agents<br/>that run to the end"]
+    Q -- yes --> W["WebSocket<br/>voice, barge-in, live<br/>collaboration, steering"]
+    S --> N["Need resumable streams?<br/>event IDs + a buffer<br/>(Redis Streams, §11.5)"]

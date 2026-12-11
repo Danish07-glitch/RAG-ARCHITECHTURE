@@ -1,0 +1,10 @@
+%% Figure 3.9 — Prefill and decode. Prefill fills the cache in one parallel pass and determines time to first token; each decode step adds one entry and determines the speed of streaming.
+%% Source: 03_Large_Language_Models.md (line 1861)
+flowchart LR
+    P["Prefill<br/>all prompt tokens in parallel<br/>(compute-bound)"] -->|"writes K, V"| KV[("KV cache<br/>per layer and KV head")]
+    P --> T1["First new token"]
+    T1 --> D["Decode step<br/>one token: its q, k, v<br/>(memory-bound)"]
+    KV -->|"reads all cached K, V"| D
+    D -->|"appends k, v"| KV
+    D --> T2["Next token"]
+    T2 -. "repeat until stop" .-> D

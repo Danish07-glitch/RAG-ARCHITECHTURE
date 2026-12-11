@@ -1,0 +1,10 @@
+%% Figure 9.17 — A guarded text-to-SQL tool. The guard and the execution limits are code; the error messages feed the correction loop of §9.7.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 4200)
+flowchart LR
+    Q["Question"] --> M["Model writes SQL<br/>(schema, examples)"]
+    M --> G{"Guard:<br/>one SELECT?<br/>approved tables?"}
+    G -- "no" --> ERR["Error message"]
+    G -- "yes" --> X["Execute: read-only,<br/>row cap, time limit"]
+    X -- "rows" --> A["Model answers<br/>from the rows"]
+    X -- "error, timeout,<br/>no rows" --> ERR
+    ERR --> M

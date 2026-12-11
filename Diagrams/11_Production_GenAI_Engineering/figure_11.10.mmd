@@ -1,0 +1,10 @@
+%% Figure 11.10 — The three states of a circuit breaker.
+%% Source: 11_Production_GenAI_Engineering.md (line 4316)
+stateDiagram-v2
+    [*] --> Closed
+    Closed --> Open: threshold consecutive failures
+    Open --> HalfOpen: reset_after seconds pass
+    HalfOpen --> Closed: the probe succeeds
+    HalfOpen --> Open: the probe fails
+    note right of Open: calls are rejected at once
+    note right of HalfOpen: exactly one probe call

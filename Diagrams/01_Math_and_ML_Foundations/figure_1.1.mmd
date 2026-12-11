@@ -1,0 +1,13 @@
+%% Figure 1.1 — Dependency map of the mathematical ideas in this chapter and how they converge on the transformer.
+%% Source: 01_Math_and_ML_Foundations.md (line 100)
+flowchart LR
+    LA["Linear algebra<br/>vectors, matmul, rank"] --> NN["Neural networks<br/>layers as matrix ops"]
+    P["Probability<br/>softmax, entropy"] --> LOSS["Loss functions<br/>cross-entropy"]
+    C["Calculus<br/>gradients, chain rule"] --> BP["Backpropagation"]
+    NN --> BP
+    LOSS --> BP
+    BP --> OPT["Optimizers<br/>SGD, Adam, AdamW"]
+    LA --> EMB["Embeddings &<br/>similarity"]
+    OPT --> TR["Transformers<br/>(Chapter 2)"]
+    EMB --> TR
+    P --> TR

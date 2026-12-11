@@ -1,0 +1,17 @@
+%% Figure 5.5 — Bi-encoder, late interaction and cross-encoder. The further down, the more the model sees of how query and document relate, and the less can be computed ahead of time.
+%% Source: 05_Embeddings_and_Vector_Databases.md (line 1383)
+flowchart TB
+    subgraph A["Bi-encoder (retrieval)"]
+        direction LR
+        A1["Query vector and<br/>document vector,<br/>document precomputed"] --> A2["One cosine<br/>similarity"]
+    end
+    subgraph B["Late interaction (ColBERT)"]
+        direction LR
+        B1["Query token vectors and<br/>document token vectors,<br/>document precomputed"] --> B2["Each query token takes<br/>its best match; sum<br/>the maxima (MaxSim)"]
+    end
+    subgraph C["Cross-encoder (reranking)"]
+        direction LR
+        C1["Query and document<br/>joined into one input"] --> C2["Attention across both;<br/>one relevance score"]
+    end
+    A -->|"more expressive, more costly"| B
+    B -->|"more expressive, more costly"| C

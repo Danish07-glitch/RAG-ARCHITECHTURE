@@ -1,0 +1,12 @@
+%% Figure P6.2 — In production the API stores the file and enqueues it; OCR workers scale with the queue, and only accepted invoices flow to the finance system.
+%% Source: Projects/P6_Multimodal_Document_Intelligence.md (line 1286)
+flowchart LR
+    S["Senders<br/>email gateway, upload"] --> API["API<br/>stateless"]
+    API --> OBJ[("Object storage<br/>originals by hash")]
+    API --> QU["Queue"]
+    QU --> W["OCR workers<br/>CPU"]
+    W --> M["Vision model<br/>local GPU or hosted"]
+    W --> DB[("Postgres<br/>documents, decisions")]
+    DB --> UI["Review UI<br/>page image beside<br/>the values"]
+    UI --> API
+    DB --> ERP["Finance system<br/>accepted only"]

@@ -1,0 +1,12 @@
+%% Figure 2.4 — Skip-gram with negative sampling. One true pair and $K$ random pairs per update; this contrastive structure reappears in InfoNCE (§1.9), embedding-model training (§5.1) and CLIP (§10.1).
+%% Source: 02_Deep_Learning_and_NLP.md (line 702)
+flowchart LR
+    C["Centre word<br/>'king'"] --> V["Input table lookup<br/>v_c"]
+    O["True context word<br/>'crown'"] --> U["Output table lookup<br/>u_o"]
+    N["K sampled negatives<br/>'carrot', 'ocean', ..."] --> UN["Output table lookup<br/>u_n1 ... u_nK"]
+    V --> D1["σ(u_o · v_c)<br/>push towards 1"]
+    U --> D1
+    V --> D2["σ(−u_nk · v_c)<br/>push towards 1"]
+    UN --> D2
+    D1 --> L["Loss = −log of both terms<br/>backpropagate into both tables"]
+    D2 --> L

@@ -1,0 +1,18 @@
+%% Figure 3.1 — The first half of the journey: from raw text to a base model. Most of the engineering effort sits in the data stages.
+%% Source: 03_Large_Language_Models.md (line 79)
+flowchart TB
+    subgraph S1["Data preparation"]
+        direction LR
+        A["Raw sources<br/>web, code, books,<br/>papers, licensed"] --> B["Extraction<br/>HTML → text,<br/>language ID"]
+        B --> C["Filtering<br/>heuristics, quality<br/>classifiers, PII"]
+        C --> D["Deduplication<br/>exact hashes,<br/>MinHash"]
+        D --> E["Decontamination<br/>remove benchmark<br/>overlap"]
+    end
+    subgraph S2["Training"]
+        direction LR
+        F["Data mixture<br/>domain weights,<br/>epochs per source"] --> G["Tokenizer<br/>training (§2.3)"]
+        G --> H["Pretraining<br/>next-token prediction,<br/>trillions of tokens"]
+        H --> I["Mid-training<br/>long context, code,<br/>math, annealing"]
+        I --> J["Base model"]
+    end
+    S1 --> S2

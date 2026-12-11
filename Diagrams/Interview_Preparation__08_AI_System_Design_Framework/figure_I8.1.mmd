@@ -1,0 +1,7 @@
+%% Figure I8.1 — The seven steps of an AI system design answer, with time for a 45-minute round. Evaluation feeds back into the design: each later change should be justified by a measured failure.
+%% Source: Interview_Preparation/08_AI_System_Design_Framework.md (line 54)
+flowchart LR
+    A["1. Clarify<br/>(5 min)"] --> B["2. Estimate<br/>(5 min)"] --> C["3. Baseline<br/>(10 min)"]
+    C --> D["4. Deep dives<br/>(15 min)"] --> E["5. Evaluate<br/>(5 min)"] --> F["6. Operate<br/>(3 min)"]
+    F --> G["7. Evolve and<br/>summarize (2 min)"]
+    E -. "results drive the next change" .-> D

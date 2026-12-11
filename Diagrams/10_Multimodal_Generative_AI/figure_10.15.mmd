@@ -1,0 +1,9 @@
+%% Figure 10.15 — Latent text-to-image diffusion. Denoising runs in the small latent space of an autoencoder; the decoder produces pixels once, at the end.
+%% Source: 10_Multimodal_Generative_AI.md (line 3245)
+flowchart LR
+    P["Prompt"] --> TE["Text encoder<br/>(CLIP, T5)"]
+    N["Noise in<br/>latent space"] --> DN["Denoiser<br/>U-Net or transformer,<br/>cross-attends to the text"]
+    TE --> DN
+    DN -->|"repeat for each step,<br/>with guidance"| DN
+    DN --> DEC["Autoencoder decoder<br/>latent → pixels"]
+    DEC --> IMG["Image"]

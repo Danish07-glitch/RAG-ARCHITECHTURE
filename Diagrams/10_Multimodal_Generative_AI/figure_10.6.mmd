@@ -1,0 +1,14 @@
+%% Figure 10.6 — Route each page to the cheapest reader that can handle it. "Plausible" matters: a text layer from a bad earlier OCR pass is worse than none.
+%% Source: 10_Multimodal_Generative_AI.md (line 1149)
+flowchart TD
+    D["Document page"] --> T{"Text layer<br/>present and plausible?"}
+    T -->|"yes"| X["Extract text with positions<br/>(PyMuPDF, pdfplumber)"]
+    T -->|"no or garbage"| Q{"What is on the page?"}
+    Q -->|"printed text"| O["Classic OCR<br/>detect → classify → recognize"]
+    Q -->|"complex layout, charts,<br/>handwriting"| V["Document-AI service<br/>or VLM"]
+    X --> L["Layout<br/>reading order, tables,<br/>key–value pairs"]
+    O --> L
+    V --> L
+    L --> E["Extraction<br/>rules or LLM + schema"]
+    E --> C{"Validate"}
+    C -->|"fails"| H["Human review"]

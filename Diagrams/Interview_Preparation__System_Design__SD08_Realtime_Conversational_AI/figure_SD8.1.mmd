@@ -1,0 +1,12 @@
+%% Figure SD8.1 — A streamed cascade. The session server owns the call's audio and timing; the dialogue service is stateless per turn and keeps the conversation in a store, so a transfer or a new server can pick it up.
+%% Source: Interview_Preparation/System_Design/SD08_Realtime_Conversational_AI.md (line 61)
+flowchart LR
+    C["Caller"] <--> TEL["Telephony<br/>provider"]
+    TEL <--> VS["Voice session server<br/>(one per call: VAD,<br/>barge-in, buffers)"]
+    VS <--> STT["Streaming<br/>speech-to-text"]
+    VS <--> DM["Dialogue service<br/>LLM + tools"]
+    VS <--> TTS["Streaming<br/>text-to-speech"]
+    DM --> TL["Tools: identity,<br/>account, outages,<br/>scheduling"]
+    DM --> KB[("Troubleshooting<br/>guides (RAG)")]
+    DM --> ST[("Call state<br/>and transcript")]
+    VS --> HO["Handoff to<br/>agent queue"]

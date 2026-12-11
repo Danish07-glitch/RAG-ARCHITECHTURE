@@ -1,0 +1,9 @@
+%% Figure P7.2 — Production deployment with several replicas: the buckets and the ledger move out of the process so that every replica enforces the same limits and budgets.
+%% Source: Projects/P7_AI_API_Gateway.md (line 911)
+flowchart TB
+    T["Teams' services<br/>(OpenAI SDK)"] --> LB["Load balancer, TLS"]
+    LB --> G["Gateway replicas"]
+    G --> RD[("Redis: rate-limit<br/>buckets")]
+    G --> PG[("Postgres: ledger")]
+    G --> P["Providers: hosted APIs,<br/>self-hosted vLLM"]
+    G -.-> O["Metrics and logs by key,<br/>alias and target"]

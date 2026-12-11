@@ -1,0 +1,7 @@
+%% Figure 6.11 — Parent–child retrieval: match sentences, read the paragraphs they come from.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 4037)
+flowchart LR
+    Q["Question"] --> S["Search the<br/>sentence index"]
+    S --> M["Map each hit<br/>to its paragraph"]
+    M --> D["Remove duplicates,<br/>keep the top 3"]
+    D --> G["Generator"]

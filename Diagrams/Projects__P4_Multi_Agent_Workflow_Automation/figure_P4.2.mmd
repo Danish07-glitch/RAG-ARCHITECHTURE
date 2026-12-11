@@ -1,0 +1,11 @@
+%% Figure P4.2 — In production the API only enqueues; workers run the graph, and any worker can resume any request, because its state lives in Postgres.
+%% Source: Projects/P4_Multi_Agent_Workflow_Automation.md (line 1305)
+flowchart LR
+    U["Requesters and<br/>approvers"] --> API["API replicas<br/>(FastAPI)"]
+    API --> Q["Job queue"]
+    Q --> W["Workers:<br/>run the graph"]
+    S["Scheduler"] -->|"expire stale<br/>approvals"| Q
+    W --> PG[("Postgres:<br/>checkpoints, inbox")]
+    API --> PG
+    W --> M["Model server<br/>or hosted API"]
+    W --> ERP["ERP and<br/>mail service"]

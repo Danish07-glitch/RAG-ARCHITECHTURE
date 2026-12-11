@@ -1,0 +1,12 @@
+%% Figure 2.10 — A pre-norm decoder block. Each sublayer reads a normalized copy of the residual stream and *adds* its result back; the stream itself is never normalized in place.
+%% Source: 02_Deep_Learning_and_NLP.md (line 1570)
+flowchart TB
+    X["x: residual stream<br/>(B, T, C)"] --> LN1["LayerNorm"]
+    LN1 --> ATT["Causal multi-head<br/>self-attention"]
+    ATT --> ADD1(("+"))
+    X --> ADD1
+    ADD1 --> LN2["LayerNorm"]
+    LN2 --> MLP["MLP: Linear C→4C,<br/>GELU, Linear 4C→C"]
+    MLP --> ADD2(("+"))
+    ADD1 --> ADD2
+    ADD2 --> Y["x′: residual stream<br/>(B, T, C)"]

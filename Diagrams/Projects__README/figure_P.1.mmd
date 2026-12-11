@@ -1,0 +1,11 @@
+%% Figure P.1 — How the projects build on each other. Solid arrows reuse code; the dotted arrow is an optional capstone extension.
+%% Source: Projects/README.md (line 27)
+flowchart LR
+    P1["P1 Document<br/>Q&A RAG"] --> P2["P2 Knowledge<br/>assistant"]
+    P1 --> P3["P3 Agentic<br/>RAG"]
+    P3 --> P4["P4 Multi-agent<br/>workflows"]
+    P5["P5 Fine-tuned<br/>LLM app"] --> P7["P7 AI API<br/>gateway"]
+    P2 --> P8["P8 Enterprise<br/>assistant"]
+    P3 --> P8
+    P7 --> P8
+    P6["P6 Multimodal<br/>documents"] -.-> P8

@@ -1,0 +1,11 @@
+%% Figure 6.6 — Query transformations turn one question into one or more search queries; their rankings are fused before reranking.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 2488)
+flowchart LR
+    Q["Question<br/>+ chat history"] --> R["Rewrite into a<br/>standalone question"]
+    Q --> M["Several<br/>paraphrases"]
+    Q --> H["Hypothetical<br/>answer (HyDE)"]
+    Q --> D["Sub-questions<br/>(decomposition)"]
+    R --> S["Search with each query,<br/>fuse the rankings (RRF)"]
+    M --> S
+    H --> S
+    D --> S

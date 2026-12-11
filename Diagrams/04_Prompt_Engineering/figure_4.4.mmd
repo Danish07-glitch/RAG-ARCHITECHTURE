@@ -1,0 +1,6 @@
+%% Figure 4.4 — The ladder of structured-output guarantees. Production systems use schema-constrained generation where available and validate the result in code anyway.
+%% Source: 04_Prompt_Engineering.md (line 964)
+flowchart LR
+    A["Prompt-only<br/>'Return JSON with<br/>these keys'"] --> B["JSON mode<br/>syntactically valid<br/>JSON, any shape"]
+    B --> C["Structured outputs<br/>JSON that matches<br/>your schema"]
+    C --> D["Validation in code<br/>business rules the<br/>schema cannot express"]

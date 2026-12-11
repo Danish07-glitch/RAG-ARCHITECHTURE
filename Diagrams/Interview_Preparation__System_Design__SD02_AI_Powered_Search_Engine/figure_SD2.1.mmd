@@ -1,0 +1,15 @@
+%% Figure SD2.1 — The results path uses no generative model and fits in 300 ms; the overview is a separate, rationed and cached call that streams into the page after the results.
+%% Source: Interview_Preparation/System_Design/SD02_AI_Powered_Search_Engine.md (line 59)
+flowchart LR
+    U["User"] --> QU["Query understanding<br/>spelling, intent, filters"]
+    QU --> BM["Keyword search<br/>(sharded inverted index)"]
+    QU --> AN["Vector search<br/>(sharded ANN, 8-bit codes)"]
+    BM --> F["Fuse (RRF)<br/>top 200"]
+    AN --> F
+    F --> RK["Rerank top 50<br/>learned ranker + cross-encoder"] --> SERP["Results page"]
+    RK --> OV{"Informational<br/>and confident?"}
+    OV -- "yes" --> OC[("Overview cache")]
+    OC -- "miss" --> LLM["Small LLM: overview<br/>from top 5, cited"]
+    LLM --> SERP
+    IN["Indexer<br/>new and edited pages"] --> BM
+    IN --> AN

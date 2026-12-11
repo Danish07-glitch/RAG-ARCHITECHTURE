@@ -1,0 +1,13 @@
+%% Figure P1.1 — Ingestion writes chunks with their groups; a query searches only the reader's groups, declines early when nothing is similar enough, and shows an answer only if its citations are valid.
+%% Source: Projects/P1_Document_QA_RAG.md (line 94)
+flowchart TB
+    D["Document, title,<br/>readers' groups"] --> C["Chunk on paragraphs,<br/>embed passages"]
+    C --> S[("Chunk store:<br/>vectors, BM25, groups")]
+    Q["Question +<br/>reader's groups"] --> R["Dense + keyword search,<br/>filtered by groups;<br/>rank fusion"]
+    S --> R
+    R --> T{"Best cosine above<br/>the threshold?"}
+    T -- no --> X["I don't know."]
+    T -- yes --> G["Model answers from<br/>numbered sources"]
+    G --> V{"Citations<br/>check out?"}
+    V -- no --> X
+    V -- yes --> A["Answer +<br/>cited sources"]

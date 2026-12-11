@@ -1,0 +1,16 @@
+%% Figure 5.7 — Three ways to combine a filter with vector search. Real engines choose among them per query, based on how many rows the filter matches.
+%% Source: 05_Embeddings_and_Vector_Databases.md (line 1887)
+flowchart LR
+    subgraph P["Post-filter"]
+        direction TB
+        P1["ANN search:<br/>top k"] --> P2["Drop rows that fail<br/>the filter; often fewer<br/>than k remain"]
+    end
+    subgraph F["Filtered ANN"]
+        direction TB
+        F1["Traverse the index,<br/>keeping only rows<br/>that pass"] --> F2["Stop when k pass<br/>or the search<br/>budget runs out"]
+    end
+    subgraph B["Pre-filter"]
+        direction TB
+        B1["Find the matching<br/>rows with a<br/>payload index"] --> B2["Exact search over<br/>only those rows"]
+    end
+    P ~~~ F ~~~ B

@@ -1,0 +1,17 @@
+%% Figure 9.6 — Step by step, the model is called once per tool call. Plan-and-execute calls it twice, plus once per replanning, and lets code run, check and parallelize the steps in between.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 1659)
+flowchart LR
+    subgraph LOOP["Step by step (§9.4)"]
+        direction TB
+        L1["Model: next step?"] --> L2["Run the tool"]
+        L2 --> L1
+        L1 --> L3["Answer"]
+    end
+    subgraph PLAN["Plan, then execute"]
+        direction TB
+        P1["Model: the whole plan"] --> P2["Code runs step 1, 2, …<br/>($1 = result of step 1)"]
+        P2 --> P3["Model: answer<br/>from the results"]
+        P2 -. "a step fails or the<br/>results surprise" .-> P4["Replan"]
+        P4 --> P2
+    end
+    LOOP ~~~ PLAN

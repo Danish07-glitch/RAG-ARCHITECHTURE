@@ -1,0 +1,9 @@
+%% Figure P8.3 — From pull request to deployment. An image exists only for a commit whose release passed the gate, so rolling back to an earlier image also rolls back to its evaluated release.
+%% Source: Projects/P8_Enterprise_AI_Assistant.md (line 1920)
+flowchart TB
+    PR["Pull request"] --> T["test job:<br/>pytest, no secrets"]
+    T --> E["eval job: test split,<br/>gate.py, fingerprint"]
+    E -->|"gate fails"| X["merge blocked"]
+    E -->|"push to main"| I["image job: approved.txt,<br/>build, push :commit"]
+    I --> D["Deploy the tag:<br/>compose or Kubernetes"]
+    D -.->|"rollback"| P["Deploy the previous tag:<br/>its own release, already approved"]

@@ -1,0 +1,15 @@
+%% Figure 2.2 — Path length. In a recurrent network $x_1$ reaches position 5 only through four state updates. In self-attention it is one learned, weighted connection away.
+%% Source: 02_Deep_Learning_and_NLP.md (line 140)
+flowchart TB
+    subgraph RNN["Recurrent: one hop per step"]
+        direction LR
+        r1["x₁"] --> r2["h₂"] --> r3["h₃"] --> r4["h₄"] --> r5["h₅"]
+    end
+    subgraph ATT["Self-attention: one hop from any token"]
+        direction LR
+        a1["x₁"] --> a5["x₅"]
+        a2["x₂"] --> a5
+        a3["x₃"] --> a5
+        a4["x₄"] --> a5
+    end
+    RNN ~~~ ATT

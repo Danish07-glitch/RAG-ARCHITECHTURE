@@ -1,0 +1,12 @@
+%% Figure 5.9 — IVF-PQ. The inverted file limits which vectors are scored; product quantization makes scoring each one cheap; re-ranking restores the order at the top.
+%% Source: 05_Embeddings_and_Vector_Databases.md (line 2562)
+flowchart TB
+    subgraph T["Build"]
+        direction LR
+        T1["k-means finds<br/>nlist centroids"] --> T2["Each vector joins its<br/>nearest centroid's list"] --> T3["PQ encodes each<br/>residual in m bytes"]
+    end
+    subgraph S["Search"]
+        direction LR
+        S1["Find the nprobe<br/>nearest centroids"] --> S2["Score their lists<br/>with lookup tables"] --> S3["Re-rank the best<br/>candidates exactly"]
+    end
+    T --> S

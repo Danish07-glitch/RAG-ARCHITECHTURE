@@ -1,0 +1,11 @@
+%% Figure 2.1 — The path from text to the next token, and the section that covers each stage. The token IDs are the real `o200k_base` encoding of "The cat sat".
+%% Source: 02_Deep_Learning_and_NLP.md (line 77)
+flowchart LR
+    A["Raw text<br/>'The cat sat'"] --> B["Normalize<br/>Unicode NFC<br/>§2.2"]
+    B --> C["Tokenizer<br/>byte-level BPE<br/>§2.3"]
+    C --> D["Token IDs<br/>[976, 9059, 10139]"]
+    D --> E["Embedding lookup<br/>+ position information<br/>§2.10"]
+    E --> F["N × transformer block<br/>attention §2.7–2.8<br/>MLP §2.9"]
+    F --> G["Final norm<br/>+ LM head"]
+    G --> H["Logits over<br/>the vocabulary"]
+    H --> I["Softmax and<br/>sampling → next token"]

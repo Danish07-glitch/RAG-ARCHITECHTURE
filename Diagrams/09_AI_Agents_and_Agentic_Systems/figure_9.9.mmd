@@ -1,0 +1,15 @@
+%% Figure 9.9 — A crash between a side effect and its checkpoint. On resume, the step runs again. Whether the customer receives two emails depends on the external service, not on the checkpoint.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 2485)
+sequenceDiagram
+    participant W as Worker process
+    participant C as Checkpoint store
+    participant X as External service
+    W->>X: step 0: look up the order
+    W->>C: save: next step 1
+    W->>X: step 1: refund (side effect)
+    W->>C: save: next step 2
+    W->>X: step 2: send the confirmation email
+    Note over W: crash before the checkpoint
+    participant W2 as New worker
+    W2->>C: load: next step 2
+    W2->>X: step 2 again: a second email?

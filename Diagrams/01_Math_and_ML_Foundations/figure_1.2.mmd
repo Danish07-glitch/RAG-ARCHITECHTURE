@@ -1,0 +1,7 @@
+%% Figure 1.2 — Shape flow through a linear layer. The weight matrix is shared across every token in every sequence.
+%% Source: 01_Math_and_ML_Foundations.md (line 244)
+flowchart LR
+    X["X: activations<br/>(B, T, d_in)"] -->|"@"| MM(("matmul over<br/>last dim"))
+    W["W: weights<br/>(d_in, d_out)"] --> MM
+    MM --> Y["Y = X @ W + b<br/>(B, T, d_out)"]
+    BIAS["b: bias<br/>(d_out,)<br/>broadcast over B, T"] --> Y

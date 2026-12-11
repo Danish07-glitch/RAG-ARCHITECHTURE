@@ -1,0 +1,8 @@
+%% Figure 6.7 — Filters have two sources: the application's trusted context, which is never optional, and constraints that an LLM extracts from the question, which are validated before use.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 2798)
+flowchart LR
+    U["Signed-in user<br/>(identity, groups, tenant)"] --> F["Filter builder"]
+    Q["Question"] --> SQ["Self-query LLM:<br/>search text + filters"]
+    SQ -->|"validated against<br/>the schema"| F
+    F --> S["Filtered hybrid<br/>search"]
+    Q --> S

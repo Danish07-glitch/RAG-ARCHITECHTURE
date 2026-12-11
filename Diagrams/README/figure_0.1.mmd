@@ -1,0 +1,16 @@
+%% Figure 0.1 — The twelve levels grouped into three phases. Each phase ends with portfolio projects.
+%% Source: README.md (line 50)
+flowchart LR
+    subgraph F["Foundations (Weeks 1–8)"]
+        L1["L1 Math & ML"] --> L2["L2 Deep Learning & NLP"] --> L3["L3 LLM Internals"]
+        L3 --> L4["L4 Prompt Engineering"] --> L5["L5 Embeddings & Vector DBs"]
+    end
+    subgraph B["Building (Weeks 9–21)"]
+        L6["L6 RAG"] --> L7["L7 Frameworks"] --> L8["L8 Fine-Tuning"]
+        L8 --> L9["L9 Agents"] --> L10["L10 Multimodal"]
+    end
+    subgraph P["Production (Weeks 22–26)"]
+        L11["L11 Production Engineering"] --> L12["L12 LLMOps & Deployment"] --> C["Capstone & Interviews"]
+    end
+    L5 --> L6
+    L10 --> L11

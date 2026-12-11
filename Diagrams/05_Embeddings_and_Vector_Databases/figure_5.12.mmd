@@ -1,0 +1,12 @@
+%% Figure 5.12 — The retrieval layer of a production system. Ingestion runs continuously in the background; the query path runs on every request and must meet the latency budget.
+%% Source: 05_Embeddings_and_Vector_Databases.md (line 3295)
+flowchart TB
+    subgraph I["Ingestion: asynchronous"]
+        direction LR
+        I1["Source systems:<br/>documents, tickets,<br/>wikis"] --> I2["Parse, clean, chunk;<br/>attach metadata<br/>and access labels"] --> I3["Embedding service:<br/>batched, cached by<br/>content hash"] --> I4["Upsert into the<br/>vector and lexical<br/>indexes"]
+    end
+    subgraph Q["Query: synchronous"]
+        direction LR
+        Q1["API: authenticate;<br/>build the filter from<br/>the session"] --> Q2["Embed the query;<br/>hybrid retrieval"] --> Q3["Rerank; keep<br/>the top few"] --> Q4["Chunks with ids<br/>and sources to<br/>the LLM"]
+    end
+    I --> Q

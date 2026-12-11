@@ -1,0 +1,6 @@
+%% Figure 3.13 — From public benchmarks to production evidence. Each step is closer to your users, and only the last two can justify a production decision.
+%% Source: 03_Large_Language_Models.md (line 2919)
+flowchart LR
+    L1["Public benchmarks<br/>shortlist candidate<br/>models"] --> L2["Domain benchmarks<br/>your field, your<br/>languages"]
+    L2 --> L3["Your golden dataset<br/>real tasks, expected<br/>outputs, rubric"]
+    L3 --> L4["Online evaluation<br/>A/B tests, user<br/>feedback, monitoring"]

@@ -1,0 +1,16 @@
+%% Figure 9.11 — Human approval as an interrupt. The run waits in the checkpoint store, not in a process; any worker can resume it when the decision arrives.
+%% Source: 09_AI_Agents_and_Agentic_Systems.md (line 2923)
+sequenceDiagram
+    participant U as Customer
+    participant A as Agent (worker 1)
+    participant S as Checkpoint store
+    participant R as Reviewer
+    participant B as Agent (worker 2)
+    U->>A: Please refund A-1019
+    A->>A: model proposes request_refund(A-1019)
+    A->>S: interrupt: save state and the pending call
+    A-->>R: approval request (queue, dashboard)
+    R->>B: decision: approve, edit or reject
+    B->>S: load the thread
+    B->>B: approve or edit: run the tool<br/>reject: tell the model why
+    B-->>U: reply

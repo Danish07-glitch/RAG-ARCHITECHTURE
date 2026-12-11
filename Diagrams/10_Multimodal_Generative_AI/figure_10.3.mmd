@@ -1,0 +1,10 @@
+%% Figure 10.3 — The common VLM architecture. The connector maps patch vectors into the language model's embedding space, where they sit in the prompt like any other tokens.
+%% Source: 10_Multimodal_Generative_AI.md (line 512)
+flowchart LR
+    IMG["Image"] --> VE["Vision encoder<br/>ViT, often CLIP or SigLIP<br/>→ patch vectors"]
+    VE --> CON["Connector<br/>MLP, resampler or<br/>pixel shuffle + MLP"]
+    CON --> IT["Image tokens<br/>in the LLM's<br/>embedding space"]
+    TXT["Text prompt"] --> TOK["Tokenizer +<br/>embeddings"]
+    IT --> LLM["Language model<br/>decoder"]
+    TOK --> LLM
+    LLM --> OUT["Generated text"]

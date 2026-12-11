@@ -1,0 +1,6 @@
+%% Figure 6.9 — The parts of a RAG prompt in order: fixed instructions, then the conversation, then the evidence, then the question.
+%% Source: 06_Retrieval_Augmented_Generation.md (line 3232)
+flowchart LR
+    S["System<br/>rules, citation format,<br/>when to decline"] --> H["Conversation<br/>so far, if any"]
+    H --> C["Passages<br/>numbered, labelled,<br/>best first, in budget"]
+    C --> Q["Question<br/>in the user's words"]

@@ -1,0 +1,12 @@
+%% Figure 11.14 — Trust boundaries: untrusted text enters through one hygiene step, and each path from the model's output to the world passes a control.
+%% Source: 11_Production_GenAI_Engineering.md (line 5744)
+flowchart TB
+    U["User messages"] --> G["Input hygiene<br/>(guard.sanitize)"]
+    D["Retrieved documents,<br/>OCR, transcripts"] --> G
+    T["Tool results"] --> G
+    G --> P["Prompt: untrusted text<br/>marked as data"]
+    P --> M["Model"]
+    M --> O["Output handling:<br/>links, HTML, code"]
+    M --> X["Tool calls: permissions<br/>from the session"]
+    O --> UI["User interface"]
+    X --> S["Systems with side effects"]

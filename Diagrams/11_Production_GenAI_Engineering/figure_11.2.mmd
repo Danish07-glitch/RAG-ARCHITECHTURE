@@ -1,0 +1,18 @@
+%% Figure 11.2 — The life of one request: cheap checks first, a token reservation before the model call, settlement and caching after it.
+%% Source: 11_Production_GenAI_Engineering.md (line 256)
+sequenceDiagram
+    participant C as Client
+    participant S as Service
+    participant R as Redis
+    participant M as Model
+    C->>S: POST /v1/chat (API key or token)
+    S->>S: authenticate, validate, clean input
+    S->>R: admit: 1 request + estimated tokens
+    R-->>S: allowed (or 429 + Retry-After)
+    S->>R: cache lookup (tenant scope + request hash)
+    R-->>S: miss
+    S->>M: stream request (timeout, retries, fallback)
+    M-->>S: tokens ... usage
+    S-->>C: SSE: delta ... done
+    S->>R: settle: give back unused tokens, cache if complete
+    S->>S: log usage, cost, latency (trace)

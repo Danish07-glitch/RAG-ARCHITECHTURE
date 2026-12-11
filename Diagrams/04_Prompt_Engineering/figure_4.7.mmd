@@ -1,0 +1,6 @@
+%% Figure 4.7 — Indirect prompt injection. The user did nothing wrong; the attack arrives as data.
+%% Source: 04_Prompt_Engineering.md (line 1986)
+flowchart LR
+    A["Attacker plants<br/>instructions in an email<br/>or a web page"] --> B["Your assistant reads<br/>the content while<br/>helping a user"]
+    B --> C["The model follows<br/>the embedded<br/>instructions"]
+    C --> D["A tool call or a link<br/>sends private data<br/>to the attacker"]

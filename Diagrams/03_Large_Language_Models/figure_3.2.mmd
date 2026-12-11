@@ -1,0 +1,16 @@
+%% Figure 3.2 — The second half: post-training turns a base model into an assistant, then packaging and serving put it in front of users. Monitoring supplies the data for the next round of post-training.
+%% Source: 03_Large_Language_Models.md (line 101)
+flowchart TB
+    subgraph S1["Post-training"]
+        direction LR
+        K["Base model<br/>(completes text)"] --> L["Supervised<br/>fine-tuning"]
+        L --> M["Preference<br/>optimization<br/>(RLHF or DPO)"]
+        M --> N["RL with<br/>verifiable rewards"]
+        N --> O["Safety training,<br/>evaluation,<br/>red teaming"]
+    end
+    subgraph S2["Release and operation"]
+        direction LR
+        P["Packaging<br/>weights, tokenizer,<br/>chat template, card"] --> Q["Serving<br/>engine, API,<br/>autoscaling"]
+        Q --> R["Monitoring<br/>quality, cost, abuse,<br/>new training data"]
+    end
+    S1 --> S2
